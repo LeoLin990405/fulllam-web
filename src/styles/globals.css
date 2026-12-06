@@ -45,6 +45,7 @@
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
+    overflow-x: clip;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -56,7 +57,7 @@
   body {
     background-color: #f4f5f2;
     color: #0b0f17;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   section[id] {
