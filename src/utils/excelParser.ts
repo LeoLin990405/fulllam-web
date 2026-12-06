@@ -1,5 +1,11 @@
-import * as XLSX from 'xlsx';
+import type { WorkBook } from 'xlsx';
 import type { SpectrumPoint } from '../types/siteData';
+
+type XlsxModule = typeof import('xlsx');
+
+async function loadXlsx(): Promise<XlsxModule> {
+  return import('xlsx');
+}
 
 const NM_HEADER_PATTERN = /^(nm|wavelength|lambda|波长|wavelength\s*\(nm\))$/i;
 const TRANS_HEADER_PATTERN = /^(%t|t%|transmittance|transmission|透过率|透射率|transmittance\s*\(%\))$/i;
@@ -51,7 +57,7 @@ function detectColumns(rows: unknown[][]): {
   return { nmCol: 0, transCol: 1, startRow: 0 };
 }
 
-function extractPointsFromWorkbook(workbook: XLSX.WorkBook): SpectrumPoint[] {
+function extractPointsFromWorkbook(XLSX: XlsxModule, workbook: WorkBook): SpectrumPoint[] {
   const firstSheetName = workbook.SheetNames[0];
   if (!firstSheetName) {
     throw new Error('文件中没有可用的工作表。');
@@ -86,7 +92,8 @@ function extractPointsFromWorkbook(workbook: XLSX.WorkBook): SpectrumPoint[] {
 }
 
 export async function parseSpectrumFile(file: File | ArrayBuffer): Promise<SpectrumPoint[]> {
-  let workbook: XLSX.WorkBook;
+  const XLSX = await loadXlsx();
+  let workbook: WorkBook;
 
   if (file instanceof ArrayBuffer) {
     workbook = XLSX.read(file, { type: 'array' });
@@ -101,7 +108,7 @@ export async function parseSpectrumFile(file: File | ArrayBuffer): Promise<Spect
     }
   }
 
-  return extractPointsFromWorkbook(workbook);
+  return extractPointsFromWorkbook(XLSX, workbook);
 }
 
 export async function fetchPublicSpectrum(url: string): Promise<SpectrumPoint[]> {
@@ -113,7 +120,8 @@ export async function fetchPublicSpectrum(url: string): Promise<SpectrumPoint[]>
   return parseSpectrumFile(buffer);
 }
 
-export function exportSpectrumToXlsx(points: SpectrumPoint[], fileName: string): void {
+export async function exportSpectrumToXlsx(points: SpectrumPoint[], fileName: string): Promise<void> {
+  const XLSX = await loadXlsx();
   const sorted = points.toSorted((a, b) => a.nm - b.nm);
   const sheetData: (string | number)[][] = [
     ['nm', '%T'],

@@ -688,7 +688,7 @@ export function SpectrumSection() {
   const handleReloadDefault = async () => {
     setIsReloading(true);
     try {
-      const points = await fetchPublicSpectrum('/data/data1.xlsx');
+      const points = await fetchPublicSpectrum(`${import.meta.env.BASE_URL}data/data1.xlsx`);
       updateSpectrum((current) => ({
         ...current,
         sourceFileName: 'data1.xlsx',
@@ -704,11 +704,11 @@ export function SpectrumSection() {
     }
   };
 
-  const handleExportXlsx = () => {
+  const handleExportXlsx = async () => {
     const baseName = (spectrum.materialName || 'spectrum')
       .trim()
       .replace(/\s+/g, '_');
-    exportSpectrumToXlsx(spectrum.points, `${baseName}.xlsx`);
+    await exportSpectrumToXlsx(spectrum.points, `${baseName}.xlsx`);
     showToast(specMsgs.toastExportedXlsx);
   };
 
