@@ -1,16 +1,17 @@
 import type { ImageAsset, ImageCatalog } from '../types/siteData';
 
 /**
- * Curated, curl-verified Wikimedia Commons optical & display imagery catalog.
- * Every primary and fallback URL was live-verified for HTTP 200, image/jpeg, and > 200 KB size.
+ * Self-hosted, optimized local WebP optical & display imagery catalog.
+ * Relative `./images/*.webp` paths resolve cleanly under both root `/` (VPS/Vercel)
+ * and subpaths `/fulllam-web/` (GitHub Pages) with zero blocked external CDNs.
  */
 export const IMAGE_CATALOG: ImageCatalog = {
   heroShowcase: {
     id: 'hero-showcase',
     label: '多层光学玻璃镜组激光折射实景',
     category: 'hero',
-    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Laser_Fluorescence_Cutaway_of_Pentax_Lens.jpg/1920px-Laser_Fluorescence_Cutaway_of_Pentax_Lens.jpg',
-    fallbackUrl: 'https://upload.wikimedia.org/wikipedia/commons/d/dd/OLED_transparent.jpg',
+    url: './images/hero-showcase.webp',
+    fallbackUrl: './images/preset-transparent-oled.webp',
     alt: '多层精密光学玻璃镜片在激光束穿透下的低反射光学界面演示',
     credit: 'Wikimedia Commons / yellowcloud (CC BY 2.0)',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:Laser_Fluorescence_Cutaway_of_Pentax_Lens.jpg',
@@ -20,8 +21,8 @@ export const IMAGE_CATALOG: ImageCatalog = {
       id: 'app-smartphones',
       label: '智能手机 AMOLED 全面屏',
       category: 'application',
-      url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/OLED_Displays.jpg/1920px-OLED_Displays.jpg',
-      fallbackUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Samsung_AMOLED.jpg/1920px-Samsung_AMOLED.jpg',
+      url: './images/app-smartphones.webp',
+      fallbackUrl: './images/hero-showcase.webp',
       alt: '高对比度超薄智能手机 OLED 全贴合显示屏外观',
       credit: 'Wikimedia Commons (CC BY-SA 4.0)',
       sourceUrl: 'https://commons.wikimedia.org/wiki/File:OLED_Displays.jpg',
@@ -30,8 +31,8 @@ export const IMAGE_CATALOG: ImageCatalog = {
       id: 'app-automotive',
       label: '车载智慧座舱联屏系统',
       category: 'application',
-      url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Dashboard_Honda_e.jpg/1920px-Dashboard_Honda_e.jpg',
-      fallbackUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Buick_Wildcat_EV_dashboard_and_interior.jpg/1920px-Buick_Wildcat_EV_dashboard_and_interior.jpg',
+      url: './images/app-automotive.webp',
+      fallbackUrl: './images/hero-showcase.webp',
       alt: '新能源汽车贯穿式车载智慧座舱多联液晶显示屏',
       credit: 'Wikimedia Commons / Spielvogel (CC BY-SA 3.0)',
       sourceUrl: 'https://commons.wikimedia.org/wiki/File:Dashboard_Honda_e.jpg',
@@ -40,7 +41,8 @@ export const IMAGE_CATALOG: ImageCatalog = {
       id: 'app-medical',
       label: '医疗监护诊断高清屏幕',
       category: 'application',
-      url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Vital_signs_monitor_display.jpg/1920px-Vital_signs_monitor_display.jpg',
+      url: './images/app-medical.webp',
+      fallbackUrl: './images/hero-showcase.webp',
       alt: '医院临床生命体征监护仪高对比度防眩光诊断显示屏',
       credit: 'Wikimedia Commons / Petty Officer 1st Class James Stenberg (Public Domain)',
       sourceUrl: 'https://commons.wikimedia.org/wiki/File:Vital_signs_monitor_display.jpg',
@@ -49,8 +51,8 @@ export const IMAGE_CATALOG: ImageCatalog = {
       id: 'app-industrial',
       label: '工业自动化人机交互触控终端',
       category: 'application',
-      url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Worker_interacts_with_machine_control_panel_in_a_manufacturing_facility.jpg/1920px-Worker_interacts_with_machine_control_panel_in_a_manufacturing_facility.jpg',
-      fallbackUrl: 'https://upload.wikimedia.org/wikipedia/commons/4/48/HMI-Panel_in_der_Industrie.jpg',
+      url: './images/app-industrial.webp',
+      fallbackUrl: './images/hero-showcase.webp',
       alt: '智能制造工厂工程师操作耐冲击工业级 HMI 触控控制面板',
       credit: 'Wikimedia Commons / Shixart1985 (CC BY 2.0)',
       sourceUrl: 'https://commons.wikimedia.org/wiki/File:Worker_interacts_with_machine_control_panel_in_a_manufacturing_facility.jpg',
@@ -59,8 +61,8 @@ export const IMAGE_CATALOG: ImageCatalog = {
       id: 'app-aerospace',
       label: '航空电子玻璃化驾驶舱显示系统',
       category: 'application',
-      url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Airbus_A380_cockpit.jpg/1920px-Airbus_A380_cockpit.jpg',
-      fallbackUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Antonov_An-132D_glass_cockpit.jpg/1920px-Antonov_An-132D_glass_cockpit.jpg',
+      url: './images/app-aerospace.webp',
+      fallbackUrl: './images/hero-showcase.webp',
       alt: '大型民航客机高可靠性防反光航空电子玻璃化驾驶舱航电显示屏',
       credit: 'Wikimedia Commons / Naddsy (CC BY 2.0)',
       sourceUrl: 'https://commons.wikimedia.org/wiki/File:Airbus_A380_cockpit.jpg',
@@ -69,8 +71,8 @@ export const IMAGE_CATALOG: ImageCatalog = {
       id: 'app-arvr',
       label: 'AR/VR 头显近眼光学显示模组',
       category: 'application',
-      url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Meta_Quest_3_display_unit.jpg/1920px-Meta_Quest_3_display_unit.jpg',
-      fallbackUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Apple_Vision_Pro_on_display.jpg/1920px-Apple_Vision_Pro_on_display.jpg',
+      url: './images/app-arvr.webp',
+      fallbackUrl: './images/hero-showcase.webp',
       alt: '混合现实头戴式显示设备精密 Pancake 光学模组与前端玻璃罩',
       credit: 'Wikimedia Commons / IHazACatNamedMax (CC BY-SA 4.0)',
       sourceUrl: 'https://commons.wikimedia.org/wiki/File:Meta_Quest_3_display_unit.jpg',
@@ -81,8 +83,8 @@ export const IMAGE_CATALOG: ImageCatalog = {
       id: 'tech-oca',
       label: '无尘室精密光学膜材贴合制程',
       category: 'technology',
-      url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Semiconductor_clean_room.jpg/1920px-Semiconductor_clean_room.jpg',
-      fallbackUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/12-inch_silicon_wafer.jpg/1920px-12-inch_silicon_wafer.jpg',
+      url: './images/tech-oca.webp',
+      fallbackUrl: './images/preset-silicon-wafer.webp',
       alt: '万级/百级半导体光学无尘室洁净生产环境与精密基板加工工位',
       credit: 'Wikimedia Commons / Aileen Devlin, Jefferson Lab (Public Domain)',
       sourceUrl: 'https://commons.wikimedia.org/wiki/File:Semiconductor_clean_room.jpg',
@@ -91,8 +93,8 @@ export const IMAGE_CATALOG: ImageCatalog = {
       id: 'tech-ocr',
       label: '蓝紫光固化精密光学棱镜实验室',
       category: 'technology',
-      url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Beam_splitting_prisms_with_blue_laser.jpg/1920px-Beam_splitting_prisms_with_blue_laser.jpg',
-      fallbackUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Laser_Optics_-_Idaho_National_Laboratory.jpg/1920px-Laser_Optics_-_Idaho_National_Laboratory.jpg',
+      url: './images/tech-ocr.webp',
+      fallbackUrl: './images/preset-uv-optics-lab.webp',
       alt: '蓝紫光束穿透高精度光学分光棱镜的折射匹配与 UV 光学实验场景',
       credit: 'Wikimedia Commons / Nikk (CC BY 2.0)',
       sourceUrl: 'https://commons.wikimedia.org/wiki/File:Beam_splitting_prisms_with_blue_laser.jpg',
@@ -105,7 +107,7 @@ export const EXTRA_CURATED_PRESETS: ImageAsset[] = [
     id: 'preset-uv-optics-lab',
     label: '激光光学平台精密测量实验室',
     category: 'lab',
-    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Laser_Optics_-_Idaho_National_Laboratory.jpg/1920px-Laser_Optics_-_Idaho_National_Laboratory.jpg',
+    url: './images/preset-uv-optics-lab.webp',
     alt: '精密激光光学测试平台与光学反射镜阵列实验室环境',
     credit: 'Wikimedia Commons / Idaho National Laboratory (CC BY 2.0)',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:Laser_Optics_-_Idaho_National_Laboratory.jpg',
@@ -114,7 +116,7 @@ export const EXTRA_CURATED_PRESETS: ImageAsset[] = [
     id: 'preset-silicon-wafer',
     label: '12 英寸高平整度光学晶圆基板',
     category: 'technology',
-    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/12-inch_silicon_wafer.jpg/1920px-12-inch_silicon_wafer.jpg',
+    url: './images/preset-silicon-wafer.webp',
     alt: '表面镜面抛光的 12 英寸高平整度半导体光学晶圆基板',
     credit: 'Wikimedia Commons / Peellden (CC BY-SA 3.0)',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:12-inch_silicon_wafer.jpg',
@@ -123,7 +125,7 @@ export const EXTRA_CURATED_PRESETS: ImageAsset[] = [
     id: 'preset-transparent-oled',
     label: '高透过率透明 OLED 显示面板',
     category: 'hero',
-    url: 'https://upload.wikimedia.org/wikipedia/commons/d/dd/OLED_transparent.jpg',
+    url: './images/preset-transparent-oled.webp',
     alt: '兼具高透过率与高清晰度显示效果的透明 OLED 玻璃面板',
     credit: 'Wikimedia Commons / Thibault GUILLAUMONT (CC BY-SA 4.0)',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:OLED_transparent.jpg',
@@ -132,7 +134,7 @@ export const EXTRA_CURATED_PRESETS: ImageAsset[] = [
     id: 'preset-lsst-precision-lens',
     label: '大口径精密光学玻璃透镜组件',
     category: 'lab',
-    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/The_LSST_Camera_Lens_is_here%21_%28slac-48722687086_5049d07324_o%29.jpg/1920px-The_LSST_Camera_Lens_is_here%21_%28slac-48722687086_5049d07324_o%29.jpg',
+    url: './images/preset-lsst-precision-lens.webp',
     alt: '经纳米级增透镀膜处理的大口径高精度光学玻璃透镜组件',
     credit: 'Wikimedia Commons / Farrin Abbott, SLAC (CC BY 4.0)',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:The_LSST_Camera_Lens_is_here!_(slac-48722687086_5049d07324_o).jpg',
@@ -151,3 +153,46 @@ export const IMAGE_PRESETS: ImageAsset[] = [
   IMAGE_CATALOG.technologies.ocr,
   ...EXTRA_CURATED_PRESETS,
 ];
+
+const LEGACY_FILENAME_MAP: Array<[string, string]> = [
+  ['Laser_Fluorescence_Cutaway_of_Pentax_Lens.jpg', './images/hero-showcase.webp'],
+  ['OLED_Displays.jpg', './images/app-smartphones.webp'],
+  ['Samsung_AMOLED.jpg', './images/app-smartphones.webp'],
+  ['Dashboard_Honda_e.jpg', './images/app-automotive.webp'],
+  ['Buick_Wildcat_EV_dashboard_and_interior.jpg', './images/app-automotive.webp'],
+  ['Vital_signs_monitor_display.jpg', './images/app-medical.webp'],
+  ['Worker_interacts_with_machine_control_panel_in_a_manufacturing_facility.jpg', './images/app-industrial.webp'],
+  ['HMI-Panel_in_der_Industrie.jpg', './images/app-industrial.webp'],
+  ['Airbus_A380_cockpit.jpg', './images/app-aerospace.webp'],
+  ['Antonov_An-132D_glass_cockpit.jpg', './images/app-aerospace.webp'],
+  ['Meta_Quest_3_display_unit.jpg', './images/app-arvr.webp'],
+  ['Apple_Vision_Pro_on_display.jpg', './images/app-arvr.webp'],
+  ['Semiconductor_clean_room.jpg', './images/tech-oca.webp'],
+  ['Beam_splitting_prisms_with_blue_laser.jpg', './images/tech-ocr.webp'],
+  ['Laser_Optics_-_Idaho_National_Laboratory.jpg', './images/preset-uv-optics-lab.webp'],
+  ['12-inch_silicon_wafer.jpg', './images/preset-silicon-wafer.webp'],
+  ['OLED_transparent.jpg', './images/preset-transparent-oled.webp'],
+  ['The_LSST_Camera_Lens_is_here', './images/preset-lsst-precision-lens.webp'],
+];
+
+/** Migrate legacy Wikimedia URLs stored in visitors' localStorage to self-hosted local WebP paths. */
+export function migrateLegacyImageUrl(url: string): string {
+  if (!url) return url;
+  if (url.startsWith('./images/')) return url;
+  const decoded = (() => {
+    try {
+      return decodeURIComponent(url);
+    } catch {
+      return url;
+    }
+  })();
+  for (const [needle, localPath] of LEGACY_FILENAME_MAP) {
+    if (url.includes(needle) || decoded.includes(needle)) {
+      return localPath;
+    }
+  }
+  if (url.includes('wikimedia.org/')) {
+    return './images/hero-showcase.webp';
+  }
+  return url;
+}

@@ -21,8 +21,8 @@
   --color-primary: #0b0f17;
   --color-accent: #00b4d8;
 
-  --font-display: "Space Grotesk", "Noto Sans SC", "Noto Sans JP", sans-serif;
-  --font-sans: "DM Sans", "Noto Sans SC", "Noto Sans JP", -apple-system, sans-serif;
+  --font-display: "Space Grotesk", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "DM Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
@@ -36,8 +36,8 @@
   --accent-teal: #0e7490;
   --accent-cyan: #00b4d8;
   --accent-uv: #6d5ef6;
-  --font-display: "Space Grotesk", "Noto Sans SC", "Noto Sans JP", sans-serif;
-  --font-sans: "DM Sans", "Noto Sans SC", "Noto Sans JP", -apple-system, sans-serif;
+  --font-display: "Space Grotesk", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "DM Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 

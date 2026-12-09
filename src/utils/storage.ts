@@ -1,4 +1,5 @@
 import type { Locale, LocalizedSiteStore, SiteData } from '../types/siteData';
+import { migrateLegacyImageUrl } from '../data/imageCatalog';
 
 export const STORAGE_KEY_V2 = 'fulllam_site_data_v2';
 export const LEGACY_STORAGE_KEY_V1 = 'fulllam_site_data_v1';
@@ -72,6 +73,25 @@ export function mergeSiteDataWithFallback(candidate: SiteData, fallback: SiteDat
     ...fallback,
     ...candidate,
     version: SCHEMA_VERSION,
+    hero: {
+      ...candidate.hero,
+      imageUrl: migrateLegacyImageUrl(candidate.hero.imageUrl),
+    },
+    applications: candidate.applications.map((item) => ({
+      ...item,
+      imageUrl: migrateLegacyImageUrl(item.imageUrl),
+    })),
+    technologies: {
+      ...candidate.technologies,
+      oca: {
+        ...candidate.technologies.oca,
+        imageUrl: migrateLegacyImageUrl(candidate.technologies.oca.imageUrl),
+      },
+      ocr: {
+        ...candidate.technologies.ocr,
+        imageUrl: migrateLegacyImageUrl(candidate.technologies.ocr.imageUrl),
+      },
+    },
     products: Array.isArray(candidate.products) ? candidate.products : fallback.products,
     bondingConfigs: Array.isArray(candidate.bondingConfigs)
       ? candidate.bondingConfigs
