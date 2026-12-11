@@ -86,21 +86,21 @@ const GAP_CLASS_MAP: Record<string, string> = {
 };
 
 const BADGE_TONE_MAP: Record<string, string> = {
-  blue: 'border-[#0e7490]/25 bg-[#0e7490]/[0.07] text-[#0e7490]',
-  cyan: 'border-[#0e7490]/30 bg-[#00b4d8]/10 text-[#0e7490]',
-  uv: 'border-[#6d5ef6]/25 bg-[#6d5ef6]/[0.08] text-[#6d5ef6]',
+  blue: 'border-teal/25 bg-teal/[0.07] text-teal',
+  cyan: 'border-teal/30 bg-cyan/10 text-teal',
+  uv: 'border-uv/25 bg-uv/[0.08] text-uv',
   emerald: 'border-emerald-700/20 bg-emerald-500/[0.08] text-emerald-800',
   amber: 'border-amber-700/20 bg-amber-500/[0.08] text-amber-900',
-  slate: 'border-[#dce0d9] bg-[#f4f5f2] text-[#0b0f17]',
+  slate: 'border-rule bg-silica text-ink',
 };
 
 const METRIC_TONE_MAP: Record<string, string> = {
-  blue: 'border-[#0e7490]/25 bg-[#0e7490]/[0.04] text-[#0e7490]',
-  cyan: 'border-[#0e7490]/25 bg-[#00b4d8]/[0.06] text-[#0e7490]',
-  uv: 'border-[#6d5ef6]/25 bg-[#6d5ef6]/[0.05] text-[#6d5ef6]',
+  blue: 'border-teal/25 bg-teal/[0.04] text-teal',
+  cyan: 'border-teal/25 bg-cyan/[0.06] text-teal',
+  uv: 'border-uv/25 bg-uv/[0.05] text-uv',
   emerald: 'border-emerald-700/20 bg-emerald-500/[0.05] text-emerald-800',
   amber: 'border-amber-700/20 bg-amber-500/[0.05] text-amber-800',
-  slate: 'border-[#dce0d9] bg-[#f4f5f2] text-[#0b0f17]',
+  slate: 'border-rule bg-silica text-ink',
 };
 
 const CALLOUT_TONE_MAP: Record<
@@ -108,31 +108,31 @@ const CALLOUT_TONE_MAP: Record<
   { container: string; icon: string; title: string; body: string; Icon: typeof Info }
 > = {
   info: {
-    container: 'border-[#0e7490]/25 bg-[#0e7490]/[0.05]',
-    icon: 'text-[#0e7490]',
-    title: 'text-[#0b0f17]',
-    body: 'text-[#4a5260]',
+    container: 'border-teal/25 bg-teal/[0.05]',
+    icon: 'text-teal',
+    title: 'text-ink',
+    body: 'text-ink-muted',
     Icon: Info,
   },
   uv: {
-    container: 'border-[#6d5ef6]/25 bg-[#6d5ef6]/[0.06]',
-    icon: 'text-[#6d5ef6]',
-    title: 'text-[#0b0f17]',
-    body: 'text-[#4a5260]',
+    container: 'border-uv/25 bg-uv/[0.06]',
+    icon: 'text-uv',
+    title: 'text-ink',
+    body: 'text-ink-muted',
     Icon: Info,
   },
   success: {
     container: 'border-emerald-700/20 bg-emerald-500/[0.06]',
     icon: 'text-emerald-700',
-    title: 'text-[#0b0f17]',
-    body: 'text-[#4a5260]',
+    title: 'text-ink',
+    body: 'text-ink-muted',
     Icon: CheckCircle2,
   },
   warning: {
     container: 'border-amber-700/20 bg-amber-500/[0.07]',
     icon: 'text-amber-700',
-    title: 'text-[#0b0f17]',
-    body: 'text-[#4a5260]',
+    title: 'text-ink',
+    body: 'text-ink-muted',
     Icon: AlertTriangle,
   },
 };
@@ -184,21 +184,21 @@ export function renderCatalogWidget(
       const variant = resolveText(props.variant, dataModel, 'default');
       const variantClass =
         variant === 'optical'
-          ? 'border-[#dce0d9] bg-gradient-to-br from-white via-[#f4f5f2]/70 to-[#0e7490]/[0.04]'
+          ? 'border-rule bg-gradient-to-br from-white via-silica/70 to-teal/[0.04]'
           : variant === 'elevated'
-            ? 'border-[#dce0d9] bg-white shadow-sm'
-            : 'border-[#dce0d9] bg-white';
+            ? 'border-rule bg-white shadow-sm'
+            : 'border-rule bg-white';
 
       return (
         <div className={`rounded-xl border p-4 sm:p-5 ${variantClass}`}>
           {(title || subtitle) && (
             <div className="mb-3 space-y-0.5">
               {title && (
-                <h4 className="font-display text-base font-semibold tracking-tight text-[#0b0f17]">
+                <h4 className="font-display text-base font-semibold tracking-tight text-ink">
                   {title}
                 </h4>
               )}
-              {subtitle && <p className="text-xs leading-relaxed text-[#4a5260]">{subtitle}</p>}
+              {subtitle && <p className="text-xs leading-relaxed text-ink-muted">{subtitle}</p>}
             </div>
           )}
           {children}
@@ -211,22 +211,22 @@ export function renderCatalogWidget(
       const level = Number(resolveValue(props.level, dataModel) ?? 3);
       if (level === 1) {
         return (
-          <h1 className="font-display text-2xl font-bold tracking-[-0.025em] text-[#0b0f17]">
+          <h1 className="font-display text-2xl font-bold tracking-[-0.025em] text-ink">
             {text}
           </h1>
         );
       }
       if (level === 2) {
         return (
-          <h2 className="font-display text-xl font-bold tracking-[-0.02em] text-[#0b0f17]">
+          <h2 className="font-display text-xl font-bold tracking-[-0.02em] text-ink">
             {text}
           </h2>
         );
       }
       if (level === 4) {
-        return <h4 className="font-display text-sm font-semibold text-[#0b0f17]">{text}</h4>;
+        return <h4 className="font-display text-sm font-semibold text-ink">{text}</h4>;
       }
-      return <h3 className="font-display text-lg font-semibold text-[#0b0f17]">{text}</h3>;
+      return <h3 className="font-display text-lg font-semibold text-ink">{text}</h3>;
     }
 
     case 'Text': {
@@ -237,10 +237,10 @@ export function renderCatalogWidget(
         size === 'xs' ? 'text-xs' : size === 'base' ? 'text-base' : 'text-sm';
       const toneClass =
         tone === 'mono'
-          ? 'font-mono text-[#0b0f17] tabular-nums'
+          ? 'font-mono text-ink tabular-nums'
           : tone === 'muted'
-            ? 'text-[#4a5260]'
-            : 'text-[#0b0f17]/90';
+            ? 'text-ink-muted'
+            : 'text-ink/90';
 
       return <p className={`leading-relaxed ${sizeClass} ${toneClass}`}>{text}</p>;
     }
@@ -255,14 +255,14 @@ export function renderCatalogWidget(
 
       return (
         <div className={`rounded-xl border p-3.5 ${toneClass}`}>
-          <p className="font-mono text-[11px] font-medium tracking-wide text-[#4a5260] uppercase">
+          <p className="font-mono text-[11px] font-medium tracking-wide text-ink-muted uppercase">
             {label}
           </p>
           <div className="mt-1.5 flex items-baseline gap-1">
             <span className="font-mono text-xl font-semibold tabular-nums">{value}</span>
-            {unit && <span className="font-mono text-xs text-[#4a5260]">{unit}</span>}
+            {unit && <span className="font-mono text-xs text-ink-muted">{unit}</span>}
           </div>
-          {note && <p className="mt-1 text-xs text-[#4a5260]">{note}</p>}
+          {note && <p className="mt-1 text-xs text-ink-muted">{note}</p>}
         </div>
       );
     }
@@ -284,7 +284,7 @@ export function renderCatalogWidget(
       const rawItems = resolveValue(props.items, dataModel);
       const items = Array.isArray(rawItems) ? rawItems : [];
       return (
-        <dl className="divide-y divide-[#e2e5df] rounded-xl border border-[#dce0d9] bg-[#f4f5f2]/65">
+        <dl className="divide-y divide-rule-subtle rounded-xl border border-rule bg-silica/65">
           {items.map((entry, idx) => {
             const item =
               typeof entry === 'object' && entry !== null ? (entry as Record<string, unknown>) : {};
@@ -296,9 +296,9 @@ export function renderCatalogWidget(
                 key={`${node.id}-kv-${idx}`}
                 className="flex flex-col gap-1 px-3.5 py-2.5 sm:flex-row sm:items-center sm:justify-between"
               >
-                <dt className="text-xs font-medium text-[#4a5260]">{label}</dt>
+                <dt className="text-xs font-medium text-ink-muted">{label}</dt>
                 <dd
-                  className={`text-xs font-semibold text-[#0b0f17] ${
+                  className={`text-xs font-semibold text-ink ${
                     mono ? 'font-mono tabular-nums' : ''
                   }`}
                 >
@@ -314,15 +314,15 @@ export function renderCatalogWidget(
     case 'Divider': {
       const label = resolveText(props.label, dataModel);
       if (!label) {
-        return <hr className="border-t border-[#dce0d9]" />;
+        return <hr className="border-t border-rule" />;
       }
       return (
         <div className="flex items-center gap-3">
-          <span className="h-px flex-1 bg-[#dce0d9]" />
-          <span className="font-mono text-[11px] font-medium tracking-wider text-[#4a5260] uppercase">
+          <span className="h-px flex-1 bg-rule" />
+          <span className="font-mono text-[11px] font-medium tracking-wider text-ink-muted uppercase">
             {label}
           </span>
-          <span className="h-px flex-1 bg-[#dce0d9]" />
+          <span className="h-px flex-1 bg-rule" />
         </div>
       );
     }
@@ -352,10 +352,10 @@ export function renderCatalogWidget(
 
       const variantClass =
         variant === 'secondary'
-          ? 'border border-[#dce0d9] bg-white text-[#0b0f17] hover:border-[#0e7490]/50 hover:bg-[#f4f5f2] hover:text-[#0e7490] active:scale-[0.97]'
+          ? 'border border-rule bg-white text-ink hover:border-teal/50 hover:bg-silica hover:text-teal active:scale-[0.97]'
           : variant === 'ghost'
-            ? 'border border-transparent bg-[#f4f5f2] text-[#0b0f17] hover:bg-[#e2e5df] active:scale-[0.97]'
-            : 'border border-[#0b0f17] bg-[#0b0f17] text-[#f4f6f9] hover:bg-[#111622] active:scale-[0.97]';
+            ? 'border border-transparent bg-silica text-ink hover:bg-rule-subtle active:scale-[0.97]'
+            : 'border border-ink bg-ink text-ink-on-dark hover:bg-obsidian-elevated active:scale-[0.97]';
 
       return (
         <button

@@ -137,7 +137,7 @@ export function TechnologySection() {
         <div className="mb-10 flex justify-start">
           <Tabs.List
             aria-label={messages.technology.sectionTitle}
-            className="inline-flex w-full max-w-2xl flex-col gap-1.5 rounded-xl border border-[#dce0d9] bg-[#e5e7e1] p-1.5 sm:flex-row"
+            className="inline-flex w-full max-w-2xl flex-col gap-1.5 rounded-xl border border-rule bg-[#e5e7e1] p-1.5 sm:flex-row"
           >
             {(['oca', 'ocr'] as const).map((key) => {
               const item = data.technologies[key];
@@ -148,24 +148,24 @@ export function TechnologySection() {
                 <Tabs.Trigger
                   key={key}
                   value={key}
-                  className={`relative flex flex-1 cursor-pointer items-center gap-3 rounded-lg px-4 py-2.5 text-left transition-colors focus-visible:ring-2 focus-visible:ring-[#0e7490] ${
+                  className={`relative flex flex-1 cursor-pointer items-center gap-3 rounded-lg px-4 py-2.5 text-left transition-colors focus-visible:ring-2 focus-visible:ring-teal ${
                     isActive
-                      ? 'text-[#f4f6f9]'
-                      : 'text-[#4a5260] hover:text-[#0b0f17]'
+                      ? 'text-ink-on-dark'
+                      : 'text-ink-muted hover:text-ink'
                   }`}
                 >
                   {isActive && (
                     <SpringPillIndicator
                       layoutId="tech-tab-pill"
-                      className="absolute inset-0 rounded-lg bg-[#0b0f17]"
+                      className="absolute inset-0 rounded-lg bg-ink"
                     />
                   )}
                   <span className="relative z-10 flex w-full items-center gap-3">
                     <span
                       className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-md border transition-colors ${
                         isActive
-                          ? 'border-white/15 bg-white/10 text-[#00b4d8]'
-                          : 'border-[#dce0d9] bg-white text-[#0e7490]'
+                          ? 'border-white/15 bg-white/10 text-cyan'
+                          : 'border-rule bg-white text-teal'
                       }`}
                     >
                       <Icon className="h-4 w-4" aria-hidden="true" />
@@ -178,7 +178,7 @@ export function TechnologySection() {
                       </span>
                       <span
                         className={`block truncate text-xs transition-colors ${
-                          isActive ? 'text-[#9ba4b5]' : 'text-[#4a5260]'
+                          isActive ? 'text-ink-muted-on-dark' : 'text-ink-muted'
                         }`}
                       >
                         {item.badge}
@@ -202,10 +202,10 @@ export function TechnologySection() {
               className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12"
             >
               {/* Left: Description, Characteristics & 4-Step Timeline */}
-              <div className="space-y-8 rounded-xl border border-[#dce0d9] bg-white p-6 sm:p-8 lg:col-span-7">
+              <div className="space-y-8 rounded-xl border border-rule bg-white p-6 sm:p-8 lg:col-span-7">
                 <div>
                   <div className="mb-3 flex flex-wrap items-center gap-2.5">
-                    <span className="inline-flex items-center gap-1.5 rounded-md border border-[#0e7490]/25 bg-[#0e7490]/[0.06] px-2.5 py-1 text-xs font-semibold text-[#0e7490]">
+                    <span className="inline-flex items-center gap-1.5 rounded-md border border-teal/25 bg-teal/[0.06] px-2.5 py-1 text-xs font-semibold text-teal">
                       <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                       <EditableText
                         as="span"
@@ -215,7 +215,7 @@ export function TechnologySection() {
                         }
                       />
                     </span>
-                    <span className="rounded-md border border-[#dce0d9] bg-[#f4f5f2] px-2.5 py-1 font-mono text-[11px] font-medium text-[#4a5260]">
+                    <span className="rounded-md border border-rule bg-silica px-2.5 py-1 font-mono text-[11px] font-medium text-ink-muted">
                       {tech.shortName}
                     </span>
                   </div>
@@ -226,7 +226,7 @@ export function TechnologySection() {
                     onChange={(val) =>
                       updateTech((current) => ({ ...current, fullName: val }))
                     }
-                    className="font-display text-xl font-bold tracking-tight text-[#0b0f17] sm:text-2xl"
+                    className="font-display text-xl font-bold tracking-tight text-ink sm:text-2xl"
                   />
 
                   <EditableText
@@ -236,22 +236,22 @@ export function TechnologySection() {
                     onChange={(val) =>
                       updateTech((current) => ({ ...current, description: val }))
                     }
-                    className="mt-3 text-sm leading-relaxed text-[#4a5260] sm:text-base"
+                    className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base"
                   />
                 </div>
 
                 {/* Core Characteristics */}
                 <div>
                   <div className="mb-3.5 flex items-center justify-between gap-2">
-                    <h4 className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#0b0f17]">
-                      <ShieldCheck className="h-4 w-4 text-[#0e7490]" aria-hidden="true" />
+                    <h4 className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-ink">
+                      <ShieldCheck className="h-4 w-4 text-teal" aria-hidden="true" />
                       <span>{messages.technology.featuresHeading}</span>
                     </h4>
                     {editMode && (
                       <button
                         type="button"
                         onClick={handleAddCharacteristic}
-                        className="btn-tactile inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[#0e7490]/30 bg-[#0e7490]/[0.07] px-2.5 py-1 text-xs font-medium text-[#0e7490] transition-colors hover:bg-[#0e7490]/15"
+                        className="btn-tactile inline-flex cursor-pointer items-center gap-1 rounded-lg border border-teal/30 bg-teal/[0.07] px-2.5 py-1 text-xs font-medium text-teal transition-colors hover:bg-teal/15"
                       >
                         <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>{messages.technology.addFeatureBtn}</span>
@@ -263,10 +263,10 @@ export function TechnologySection() {
                     {tech.characteristics.map((item, idx) => (
                       <li
                         key={`${activeTab}-char-${idx}`}
-                        className="flex items-start gap-2.5 rounded-lg border border-[#e2e5df] bg-[#f4f5f2]/65 px-3.5 py-2.5 text-sm text-[#0b0f17]"
+                        className="flex items-start gap-2.5 rounded-lg border border-rule-subtle bg-silica/65 px-3.5 py-2.5 text-sm text-ink"
                       >
                         <CheckCircle2
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[#0e7490]"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-teal"
                           aria-hidden="true"
                         />
                         <div className="min-w-0 flex-1">
@@ -283,7 +283,7 @@ export function TechnologySection() {
                             onClick={() => handleRemoveCharacteristic(idx)}
                             title={messages.technology.removeFeatureTitle}
                             aria-label={`${messages.technology.removeFeatureTitle} ${idx + 1}`}
-                            className="shrink-0 cursor-pointer rounded-md p-1 text-[#4a5260] transition-colors hover:bg-red-50 hover:text-red-600"
+                            className="shrink-0 cursor-pointer rounded-md p-1 text-ink-muted transition-colors hover:bg-red-50 hover:text-red-600"
                           >
                             <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>
@@ -291,7 +291,7 @@ export function TechnologySection() {
                       </li>
                     ))}
                     {tech.characteristics.length === 0 && (
-                      <li className="rounded-lg border border-dashed border-[#dce0d9] px-4 py-3 text-center text-xs text-[#4a5260]">
+                      <li className="rounded-lg border border-dashed border-rule px-4 py-3 text-center text-xs text-ink-muted">
                         —
                       </li>
                     )}
@@ -300,10 +300,10 @@ export function TechnologySection() {
 
                 {/* 4-Step Process Timeline */}
                 <div>
-                  <h4 className="mb-4 font-mono text-xs font-semibold uppercase tracking-wider text-[#0b0f17]">
+                  <h4 className="mb-4 font-mono text-xs font-semibold uppercase tracking-wider text-ink">
                     {messages.technology.processHeading}
                   </h4>
-                  <div className="relative space-y-4 before:absolute before:top-3 before:bottom-3 before:left-[15px] before:w-px before:bg-[#dce0d9]">
+                  <div className="relative space-y-4 before:absolute before:top-3 before:bottom-3 before:left-[15px] before:w-px before:bg-rule">
                     {tech.processSteps.map((step, idx) => {
                       const isActive = activeStepIndex === idx;
                       return (
@@ -318,10 +318,10 @@ export function TechnologySection() {
                             onClick={() => setActiveStepIndex(idx)}
                             aria-pressed={isActive}
                             aria-label={`${String(step.step).padStart(2, '0')} ${step.title}`}
-                            className={`absolute top-1 left-0 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border font-mono text-xs font-semibold tabular-nums transition-colors focus-visible:ring-2 focus-visible:ring-[#0e7490] ${
+                            className={`absolute top-1 left-0 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border font-mono text-xs font-semibold tabular-nums transition-colors focus-visible:ring-2 focus-visible:ring-teal ${
                               isActive
-                                ? 'border-[#0e7490] bg-[#0e7490] text-white'
-                                : 'border-[#0e7490] bg-white text-[#0e7490]'
+                                ? 'border-teal bg-teal text-white'
+                                : 'border-teal bg-white text-teal'
                             }`}
                           >
                             {String(step.step).padStart(2, '0')}
@@ -329,22 +329,22 @@ export function TechnologySection() {
                           <div
                             className={`flex-1 rounded-lg border p-3.5 transition-colors ${
                               isActive
-                                ? 'border-[#0e7490] bg-[#0e7490]/[0.05]'
-                                : 'border-[#e2e5df] bg-[#f4f5f2]/55 hover:border-[#0e7490]/40'
+                                ? 'border-teal bg-teal/[0.05]'
+                                : 'border-rule-subtle bg-silica/55 hover:border-teal/40'
                             }`}
                           >
                             <EditableText
                               as="h4"
                               value={step.title}
                               onChange={(val) => handleProcessStepChange(idx, 'title', val)}
-                              className="font-display text-sm font-semibold text-[#0b0f17]"
+                              className="font-display text-sm font-semibold text-ink"
                             />
                             <EditableText
                               as="p"
                               multiline
                               value={step.detail}
                               onChange={(val) => handleProcessStepChange(idx, 'detail', val)}
-                              className="mt-1 text-xs leading-relaxed text-[#4a5260] sm:text-sm"
+                              className="mt-1 text-xs leading-relaxed text-ink-muted sm:text-sm"
                             />
                           </div>
                         </div>
@@ -357,8 +357,8 @@ export function TechnologySection() {
               {/* Right: Clean Framed Process Photo + Optical Stack Schematic */}
               <div className="space-y-6 lg:col-span-5">
                 {/* Clean #dce0d9-framed photo (NO text overlays on photo) */}
-                <div className="overflow-hidden rounded-xl border border-[#dce0d9] bg-white">
-                  <div className="relative aspect-[5/3] w-full overflow-hidden bg-[#090c12]">
+                <div className="overflow-hidden rounded-xl border border-rule bg-white">
+                  <div className="relative aspect-[5/3] w-full overflow-hidden bg-obsidian">
                     <img
                       src={resolvedImageUrl}
                       alt={tech.imageAlt}
@@ -392,11 +392,11 @@ export function TechnologySection() {
                       }
                     />
                   </div>
-                  <div className="flex items-center justify-between gap-3 border-t border-[#e2e5df] bg-white px-4 py-2.5">
-                    <span className="truncate text-xs text-[#4a5260]">
+                  <div className="flex items-center justify-between gap-3 border-t border-rule-subtle bg-white px-4 py-2.5">
+                    <span className="truncate text-xs text-ink-muted">
                       {tech.imageAlt}
                     </span>
-                    <span className="shrink-0 font-mono text-[11px] font-semibold text-[#0e7490]">
+                    <span className="shrink-0 font-mono text-[11px] font-semibold text-teal">
                       {tech.shortName}
                     </span>
                   </div>
@@ -415,14 +415,14 @@ export function TechnologySection() {
       </Tabs.Root>
 
       {/* Technology Comparison Table */}
-      <div className="mt-12 overflow-hidden rounded-xl border border-[#dce0d9] bg-white">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e2e5df] px-6 py-4">
+      <div className="mt-12 overflow-hidden rounded-xl border border-rule bg-white">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rule-subtle px-6 py-4">
           <div>
-            <h3 className="font-display text-base font-bold text-[#0b0f17] sm:text-lg">
+            <h3 className="font-display text-base font-bold text-ink sm:text-lg">
               {messages.technology.tableTitle}
             </h3>
             {editMode && (
-              <p className="mt-0.5 text-xs text-[#4a5260]">
+              <p className="mt-0.5 text-xs text-ink-muted">
                 {messages.editBanner.activeMessage}
               </p>
             )}
@@ -431,7 +431,7 @@ export function TechnologySection() {
             <button
               type="button"
               onClick={handleAddComparisonRow}
-              className="btn-tactile inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#0b0f17] px-3 py-1.5 text-xs font-medium text-[#f4f6f9] transition-colors hover:bg-[#111622]"
+              className="btn-tactile inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-ink px-3 py-1.5 text-xs font-medium text-ink-on-dark transition-colors hover:bg-obsidian-elevated"
             >
               <Plus className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{messages.technology.addRowBtn}</span>
@@ -442,12 +442,12 @@ export function TechnologySection() {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[640px] border-collapse text-left text-sm tabular-nums">
             <thead>
-              <tr className="border-b border-[#dce0d9] bg-[#f4f5f2] font-mono text-[11px] font-semibold uppercase tracking-wider text-[#4a5260]">
+              <tr className="border-b border-rule bg-silica font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
                 <th className="w-1/4 px-6 py-3.5">{messages.technology.colDimension}</th>
-                <th className="w-[34%] px-6 py-3.5 text-[#0b0f17]">
+                <th className="w-[34%] px-6 py-3.5 text-ink">
                   {messages.technology.colOca}
                 </th>
-                <th className="w-[34%] px-6 py-3.5 text-[#0e7490]">
+                <th className="w-[34%] px-6 py-3.5 text-teal">
                   {messages.technology.colOcr}
                 </th>
                 {editMode && (
@@ -457,13 +457,13 @@ export function TechnologySection() {
                 )}
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#dce0d9]">
+            <tbody className="divide-y divide-rule">
               {data.comparisonTable.map((row) => (
                 <tr
                   key={row.id}
-                  className="transition-colors hover:bg-[#f4f5f2]/60"
+                  className="transition-colors hover:bg-silica/60"
                 >
-                  <td className="px-6 py-3.5 font-semibold text-[#0b0f17]">
+                  <td className="px-6 py-3.5 font-semibold text-ink">
                     <EditableText
                       as="span"
                       value={row.feature}
@@ -472,7 +472,7 @@ export function TechnologySection() {
                       }
                     />
                   </td>
-                  <td className="px-6 py-3.5 text-[#4a5260]">
+                  <td className="px-6 py-3.5 text-ink-muted">
                     <EditableText
                       as="span"
                       value={row.oca}
@@ -481,7 +481,7 @@ export function TechnologySection() {
                       }
                     />
                   </td>
-                  <td className="px-6 py-3.5 text-[#4a5260]">
+                  <td className="px-6 py-3.5 text-ink-muted">
                     <EditableText
                       as="span"
                       value={row.ocr}
@@ -497,7 +497,7 @@ export function TechnologySection() {
                         onClick={() => handleDeleteComparisonRow(row.id)}
                         title={messages.technology.deleteRowTitle}
                         aria-label={`${messages.technology.deleteRowTitle}: ${row.feature}`}
-                        className="inline-flex cursor-pointer rounded-md p-1.5 text-[#4a5260] transition-colors hover:bg-red-50 hover:text-red-600"
+                        className="inline-flex cursor-pointer rounded-md p-1.5 text-ink-muted transition-colors hover:bg-red-50 hover:text-red-600"
                       >
                         <Trash2 className="h-4 w-4" aria-hidden="true" />
                       </button>
@@ -509,7 +509,7 @@ export function TechnologySection() {
                 <tr>
                   <td
                     colSpan={editMode ? 4 : 3}
-                    className="px-6 py-8 text-center text-sm text-[#4a5260]"
+                    className="px-6 py-8 text-center text-sm text-ink-muted"
                   >
                     —
                   </td>

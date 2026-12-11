@@ -140,34 +140,34 @@ export function StatsSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden border-t border-white/[0.08] bg-[#090c12] py-16 text-[#f4f6f9] obsidian-grid-bg sm:py-20"
+      className="relative overflow-hidden border-t border-white/[0.08] bg-obsidian py-16 text-ink-on-dark obsidian-grid-bg sm:py-20"
     >
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <OpticalReveal>
-          <header className="mb-10 border-t border-white/[0.09] pt-6">
+          <header className="mb-10 border-t border-hairline-on-dark pt-6">
             <div className="mb-3 flex items-center gap-2.5">
-              <span className="font-mono text-xs font-medium tracking-wider tabular-nums text-[#9ba4b5]">
+              <span className="font-mono text-xs font-medium tracking-wider tabular-nums text-ink-muted-on-dark">
                 05
               </span>
               <span aria-hidden="true" className="h-3 w-px bg-white/15" />
-              <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#00b4d8]">
-                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#00b4d8]" />
+              <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-cyan">
+                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-cyan" />
                 {headerCopy.tag}
               </span>
             </div>
 
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-end lg:gap-8">
-              <h2 className="font-display text-2xl font-bold leading-[1.1] tracking-[-0.028em] text-[#f4f6f9] sm:text-3xl lg:col-span-7">
+              <h2 className="font-display text-2xl font-bold leading-[1.1] tracking-[-0.028em] text-ink-on-dark sm:text-3xl lg:col-span-7">
                 {headerCopy.title}
               </h2>
-              <p className="max-w-[54ch] text-sm leading-relaxed text-[#9ba4b5] lg:col-span-5">
+              <p className="max-w-[54ch] text-sm leading-relaxed text-ink-muted-on-dark lg:col-span-5">
                 {headerCopy.subtitle}
               </p>
             </div>
           </header>
 
           <div
-            className={`grid grid-cols-1 divide-y divide-white/[0.09] border-y border-white/[0.09] md:divide-y-0 md:divide-x ${
+            className={`grid grid-cols-1 divide-y divide-white/[0.09] border-y border-hairline-on-dark md:divide-y-0 md:divide-x ${
               stats.length >= 4
                 ? 'md:grid-cols-4'
                 : stats.length === 3
@@ -183,7 +183,7 @@ export function StatsSection() {
                 className="relative flex min-w-0 flex-col py-7 transition-colors hover:bg-white/[0.02] md:px-6 md:first:pl-0 md:last:pr-0"
               >
                 <div className="mb-4 flex items-center justify-between gap-2">
-                  <span className="font-mono text-[11px] font-semibold tracking-widest tabular-nums text-[#9ba4b5]">
+                  <span className="font-mono text-[11px] font-semibold tracking-widest tabular-nums text-ink-muted-on-dark">
                     CH-{String(index + 1).padStart(2, '0')}
                   </span>
 
@@ -193,14 +193,14 @@ export function StatsSection() {
                       onClick={() => handleDeleteStat(stat.id)}
                       aria-label={`${messages.stats.deleteTitle}: ${stat.label}`}
                       title={messages.stats.deleteTitle}
-                      className="rounded p-1.5 text-[#9ba4b5] transition-colors hover:bg-rose-500/20 hover:text-rose-300 focus-visible:ring-2 focus-visible:ring-rose-400"
+                      className="rounded p-1.5 text-ink-muted-on-dark transition-colors hover:bg-rose-500/20 hover:text-rose-300 focus-visible:ring-2 focus-visible:ring-rose-400"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
                   )}
                 </div>
 
-                <div className="flex items-baseline gap-1 font-display text-4xl font-bold tracking-tight tabular-nums text-[#f4f6f9] sm:text-5xl">
+                <div className="flex items-baseline gap-1 font-display text-4xl font-bold tracking-tight tabular-nums text-ink-on-dark sm:text-5xl">
                   {editMode ? (
                     <input
                       type="number"
@@ -212,7 +212,7 @@ export function StatsSection() {
                           value: Number.isFinite(parsed) ? parsed : 0,
                         });
                       }}
-                      className="w-24 rounded border border-[#00b4d8]/50 bg-[#111622] px-2 py-0.5 font-mono text-3xl font-bold tabular-nums text-[#f4f6f9] focus:border-[#00b4d8] focus-visible:ring-2 focus-visible:ring-[#00b4d8]"
+                      className="w-24 rounded border border-cyan/50 bg-obsidian-elevated px-2 py-0.5 font-mono text-3xl font-bold tabular-nums text-ink-on-dark focus:border-cyan focus-visible:ring-2 focus-visible:ring-cyan"
                     />
                   ) : (
                     <AnimatedStatValue target={stat.value} active={hasEntered} />
@@ -223,7 +223,7 @@ export function StatsSection() {
                     value={stat.suffix}
                     allowEmpty
                     onChange={(val) => handleUpdateStat(stat.id, { suffix: val })}
-                    className="font-mono text-2xl font-bold tabular-nums text-[#00b4d8] hover:!bg-white/10"
+                    className="font-mono text-2xl font-bold tabular-nums text-cyan hover:!bg-white/10"
                     ariaLabel={messages.common.editableAria}
                   />
                 </div>
@@ -232,7 +232,7 @@ export function StatsSection() {
                   as="h3"
                   value={stat.label}
                   onChange={(val) => handleUpdateStat(stat.id, { label: val })}
-                  className="mt-3 text-base font-semibold text-[#f4f6f9] hover:!bg-white/10"
+                  className="mt-3 text-base font-semibold text-ink-on-dark hover:!bg-white/10"
                   ariaLabel={messages.common.editableAria}
                 />
 
@@ -241,7 +241,7 @@ export function StatsSection() {
                   multiline
                   value={stat.note}
                   onChange={(val) => handleUpdateStat(stat.id, { note: val })}
-                  className="mt-1.5 text-xs leading-relaxed text-[#9ba4b5] hover:!bg-white/10"
+                  className="mt-1.5 text-xs leading-relaxed text-ink-muted-on-dark hover:!bg-white/10"
                   ariaLabel={messages.common.editMultiAria}
                 />
               </div>
@@ -253,7 +253,7 @@ export function StatsSection() {
               <button
                 type="button"
                 onClick={handleAddStat}
-                className="btn-tactile inline-flex items-center gap-1.5 rounded-lg border border-dashed border-[#00b4d8]/50 bg-[#111622] px-4 py-2 text-xs font-semibold text-[#00b4d8] transition-colors hover:border-[#00b4d8] hover:bg-[#00b4d8]/10 focus-visible:ring-2 focus-visible:ring-[#00b4d8]"
+                className="btn-tactile inline-flex items-center gap-1.5 rounded-lg border border-dashed border-cyan/50 bg-obsidian-elevated px-4 py-2 text-xs font-semibold text-cyan transition-colors hover:border-cyan hover:bg-cyan/10 focus-visible:ring-2 focus-visible:ring-cyan"
               >
                 <Plus className="h-4 w-4" />
                 <span>+ {messages.stats.addButton}</span>

@@ -25,7 +25,7 @@ function ApplicationCardImage({
   const displayUrl = failedSrc === item.imageUrl ? fallbackUrl : item.imageUrl;
 
   return (
-    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#111622]">
+    <div className="relative aspect-[16/10] w-full overflow-hidden bg-obsidian-elevated">
       <img
         src={displayUrl}
         alt={item.imageAlt}
@@ -118,7 +118,7 @@ export function ApplicationsSection() {
         {applications.map((item) => (
           <article
             key={item.id}
-            className="group relative flex min-w-0 flex-col overflow-hidden rounded-xl border border-[#dce0d9] bg-white transition-colors hover:border-[#0e7490]/50"
+            className="group relative flex min-w-0 flex-col overflow-hidden rounded-xl border border-rule bg-white transition-colors hover:border-teal/50"
           >
             {editMode && applications.length > 1 && (
               <button
@@ -126,7 +126,7 @@ export function ApplicationsSection() {
                 onClick={() => handleDeleteItem(item.id)}
                 title={messages.applications.deleteTitle}
                 aria-label={`${messages.applications.deleteTitle}: ${item.title}`}
-                className="absolute top-3 left-3 z-30 inline-flex items-center gap-1 rounded-full bg-[#090c12]/85 px-2.5 py-1 text-xs font-medium text-[#f4f6f9] backdrop-blur transition-colors hover:bg-rose-600 focus-visible:ring-2 focus-visible:ring-white"
+                className="absolute top-3 left-3 z-30 inline-flex items-center gap-1 rounded-full bg-obsidian/85 px-2.5 py-1 text-xs font-medium text-ink-on-dark backdrop-blur transition-colors hover:bg-rose-600 focus-visible:ring-2 focus-visible:ring-white"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 <span>{messages.drawer.commonLabels.delete}</span>
@@ -150,7 +150,7 @@ export function ApplicationsSection() {
                   as="span"
                   value={item.category}
                   onChange={(val) => handleUpdateItem(item.id, { category: val })}
-                  className="font-mono text-xs font-semibold uppercase tracking-wider text-[#0e7490]"
+                  className="font-mono text-xs font-semibold uppercase tracking-wider text-teal"
                   ariaLabel={messages.common.editableAria}
                 />
               </div>
@@ -159,7 +159,7 @@ export function ApplicationsSection() {
                 as="h3"
                 value={item.title}
                 onChange={(val) => handleUpdateItem(item.id, { title: val })}
-                className="font-display text-lg font-bold tracking-tight text-[#0b0f17]"
+                className="font-display text-lg font-bold tracking-tight text-ink"
                 ariaLabel={messages.common.editableAria}
               />
 
@@ -168,15 +168,15 @@ export function ApplicationsSection() {
                 multiline
                 value={item.description}
                 onChange={(val) => handleUpdateItem(item.id, { description: val })}
-                className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-[#4a5260]"
+                className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-ink-muted"
                 ariaLabel={messages.common.editMultiAria}
               />
 
-              <div className="mt-4 flex flex-wrap items-center gap-1.5 border-t border-[#e2e5df] pt-4">
+              <div className="mt-4 flex flex-wrap items-center gap-1.5 border-t border-rule-subtle pt-4">
                 {item.highlights.map((tag, idx) => (
                   <span
                     key={`${item.id}-tag-${idx}`}
-                    className="inline-flex items-center gap-1 rounded border border-[#dce0d9] bg-[#f4f5f2] px-2 py-0.5 font-mono text-[11px] font-medium text-[#4a5260]"
+                    className="inline-flex items-center gap-1 rounded border border-rule bg-silica px-2 py-0.5 font-mono text-[11px] font-medium text-ink-muted"
                   >
                     <EditableText
                       as="span"
@@ -190,7 +190,7 @@ export function ApplicationsSection() {
                         onClick={() => handleRemoveHighlight(item, idx)}
                         title={messages.applications.removeTagTitle}
                         aria-label={messages.applications.removeTagTitle}
-                        className="rounded-full p-0.5 text-[#4a5260] transition-colors hover:bg-[#dce0d9] hover:text-rose-600 focus-visible:ring-2 focus-visible:ring-rose-500"
+                        className="rounded-full p-0.5 text-ink-muted transition-colors hover:bg-rule hover:text-rose-600 focus-visible:ring-2 focus-visible:ring-rose-500"
                       >
                         <X className="h-3 w-3" />
                       </button>
@@ -202,7 +202,7 @@ export function ApplicationsSection() {
                   <button
                     type="button"
                     onClick={() => handleAddHighlight(item)}
-                    className="inline-flex items-center gap-0.5 rounded border border-dashed border-[#0e7490]/50 px-2 py-0.5 font-mono text-[11px] font-medium text-[#0e7490] transition-colors hover:border-[#0e7490] hover:bg-[#0e7490]/[0.06] focus-visible:ring-2 focus-visible:ring-[#0e7490]"
+                    className="inline-flex items-center gap-0.5 rounded border border-dashed border-teal/50 px-2 py-0.5 font-mono text-[11px] font-medium text-teal transition-colors hover:border-teal hover:bg-teal/[0.06] focus-visible:ring-2 focus-visible:ring-teal"
                   >
                     <Plus className="h-3 w-3" />
                     <span>{messages.applications.addTagButton}</span>
@@ -217,9 +217,9 @@ export function ApplicationsSection() {
           <button
             type="button"
             onClick={handleAddItem}
-            className="flex min-h-[340px] flex-col items-center justify-center gap-2.5 rounded-xl border-2 border-dashed border-[#0e7490]/45 bg-white/60 p-6 text-[#0e7490] transition-colors hover:border-[#0e7490] hover:bg-[#0e7490]/[0.05] focus-visible:ring-2 focus-visible:ring-[#0e7490]"
+            className="flex min-h-[340px] flex-col items-center justify-center gap-2.5 rounded-xl border-2 border-dashed border-teal/45 bg-white/60 p-6 text-teal transition-colors hover:border-teal hover:bg-teal/[0.05] focus-visible:ring-2 focus-visible:ring-teal"
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#0e7490]/30 bg-white text-[#0e7490]">
+            <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-teal/30 bg-white text-teal">
               <Plus className="h-5 w-5" />
             </span>
             <span className="text-sm font-semibold">+ {messages.applications.addButton}</span>

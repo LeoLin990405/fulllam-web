@@ -1,5 +1,6 @@
 import { useId } from 'react';
 import { useSiteData } from '../../store/SiteDataContext';
+import { PALETTE } from '../../styles/palette';
 
 export interface BondingConfigMiniDiagramProps {
   variant: string;
@@ -30,7 +31,7 @@ export function BondingConfigMiniDiagram({ variant }: BondingConfigMiniDiagramPr
     kind === '01' ? copy.c1Label : kind === '02' ? copy.c2Label : copy.c3Label;
 
   return (
-    <div className="my-3 overflow-hidden rounded-lg border border-[#dce0d9] bg-[#0d121c] p-1.5">
+    <div className="my-3 overflow-hidden rounded-lg border border-rule bg-[#0d121c] p-1.5">
       <svg
         viewBox="0 0 260 68"
         role="img"
@@ -47,7 +48,7 @@ export function BondingConfigMiniDiagram({ variant }: BondingConfigMiniDiagramPr
             markerHeight="4.5"
             orient="auto"
           >
-            <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#8b7cff" />
+            <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={PALETTE.uvBright} />
           </marker>
           <marker
             id={`${uid}-vis`}
@@ -58,7 +59,7 @@ export function BondingConfigMiniDiagram({ variant }: BondingConfigMiniDiagramPr
             markerHeight="4.5"
             orient="auto"
           >
-            <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#00b4d8" />
+            <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={PALETTE.cyan} />
           </marker>
         </defs>
 
@@ -84,7 +85,7 @@ export function BondingConfigMiniDiagram({ variant }: BondingConfigMiniDiagramPr
               width="228"
               height="9"
               fill="rgba(139,124,255,0.38)"
-              stroke="#8b7cff"
+              stroke={PALETTE.uvBright}
               strokeWidth="0.9"
             />
             {/* ITO Sensor */}
@@ -94,7 +95,7 @@ export function BondingConfigMiniDiagram({ variant }: BondingConfigMiniDiagramPr
               width="228"
               height="12"
               rx="1.5"
-              fill="#111622"
+              fill={PALETTE.obsidianElevated}
               stroke="rgba(0,180,216,0.35)"
               strokeWidth="0.8"
             />
@@ -105,7 +106,7 @@ export function BondingConfigMiniDiagram({ variant }: BondingConfigMiniDiagramPr
               y1="4"
               x2="72"
               y2="32"
-              stroke="#8b7cff"
+              stroke={PALETTE.uvBright}
               strokeWidth="1.5"
               markerEnd={`url(#${uid}-uv)`}
             />
@@ -117,7 +118,7 @@ export function BondingConfigMiniDiagram({ variant }: BondingConfigMiniDiagramPr
               y1="4"
               x2="120"
               y2="49"
-              stroke="#00b4d8"
+              stroke={PALETTE.cyan}
               strokeWidth="1.5"
               markerEnd={`url(#${uid}-vis)`}
             />
@@ -156,7 +157,7 @@ export function BondingConfigMiniDiagram({ variant }: BondingConfigMiniDiagramPr
             <path
               d="M 16 28 L 56 28 L 56 20 L 204 20 L 204 28 L 244 28 L 244 38 L 16 38 Z"
               fill="rgba(0,180,216,0.42)"
-              stroke="#00b4d8"
+              stroke={PALETTE.cyan}
               strokeWidth="0.9"
             />
             {/* Display Panel */}
@@ -166,7 +167,7 @@ export function BondingConfigMiniDiagram({ variant }: BondingConfigMiniDiagramPr
               width="228"
               height="13"
               rx="1.5"
-              fill="#111622"
+              fill={PALETTE.obsidianElevated}
               stroke="rgba(255,255,255,0.16)"
               strokeWidth="0.8"
             />
@@ -196,13 +197,13 @@ export function BondingConfigMiniDiagram({ variant }: BondingConfigMiniDiagramPr
             <path
               d="M 26 35 Q 34 19 72 19 L 188 19 Q 226 19 234 35 L 234 42 Q 226 27 188 27 L 72 27 Q 34 27 26 42 Z"
               fill="rgba(0,180,216,0.48)"
-              stroke="#00b4d8"
+              stroke={PALETTE.cyan}
               strokeWidth="0.9"
             />
             {/* Curved OLED Substrate */}
             <path
               d="M 26 42 Q 34 27 72 27 L 188 27 Q 226 27 234 42 L 234 51 Q 226 37 188 37 L 72 37 Q 34 37 26 51 Z"
-              fill="#111622"
+              fill={PALETTE.obsidianElevated}
               stroke="rgba(139,124,255,0.45)"
               strokeWidth="0.9"
             />

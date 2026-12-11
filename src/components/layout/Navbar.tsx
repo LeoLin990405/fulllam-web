@@ -130,7 +130,7 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 obsidian-glass border-b border-white/[0.08] text-[#f4f6f9]">
+    <header className="sticky top-0 z-40 obsidian-glass border-b border-white/[0.08] text-ink-on-dark">
       <ScrollProgressBar />
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         <a
@@ -142,9 +142,9 @@ export function Navbar() {
             }
             handleNavClick('home');
           }}
-          className="flex shrink-0 items-center gap-2.5 rounded-lg text-[#f4f6f9] transition-colors focus-visible:ring-2 focus-visible:ring-[#00b4d8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#090c12]"
+          className="flex shrink-0 items-center gap-2.5 rounded-lg text-ink-on-dark transition-colors focus-visible:ring-2 focus-visible:ring-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#00b4d8]/50 bg-[#111622] text-[#00b4d8]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-cyan/50 bg-obsidian-elevated text-cyan">
             <OpticalPrismMark />
           </span>
           <div className="flex flex-col leading-none">
@@ -154,10 +154,10 @@ export function Navbar() {
               onChange={(nextName) =>
                 updateSection('brand', { ...data.brand, name: nextName })
               }
-              className="font-display text-base font-bold tracking-tight text-[#f4f6f9] hover:!bg-white/10"
+              className="font-display text-base font-bold tracking-tight text-ink-on-dark hover:!bg-white/10"
               ariaLabel={messages.common.editableAria}
             />
-            <span className="mt-0.5 hidden font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#9ba4b5] sm:inline">
+            <span className="mt-0.5 hidden font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-ink-muted-on-dark sm:inline">
               {messages.nav.brandSublabel}
             </span>
           </div>
@@ -174,10 +174,10 @@ export function Navbar() {
                 key={link.id}
                 href={link.href}
                 onClick={() => handleNavClick(link.id)}
-                className={`relative rounded-md px-2 py-1.5 text-[13px] font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-[#00b4d8] focus-visible:ring-offset-1 focus-visible:ring-offset-[#090c12] xl:px-2.5 xl:text-sm ${
+                className={`relative rounded-md px-2 py-1.5 text-[13px] font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-cyan focus-visible:ring-offset-1 focus-visible:ring-offset-obsidian xl:px-2.5 xl:text-sm ${
                   isActive
-                    ? 'text-[#f4f6f9]'
-                    : 'text-[#9ba4b5] hover:bg-white/[0.05] hover:text-[#f4f6f9]'
+                    ? 'text-ink-on-dark'
+                    : 'text-ink-muted-on-dark hover:bg-white/[0.05] hover:text-ink-on-dark'
                 }`}
               >
                 {isActive && (
@@ -198,12 +198,12 @@ export function Navbar() {
               <button
                 type="button"
                 aria-label={messages.nav.languageLabel}
-                className="group inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-2.5 py-1.5 text-xs font-medium whitespace-nowrap text-[#f4f6f9] transition-colors hover:bg-white/[0.1] focus-visible:ring-2 focus-visible:ring-[#00b4d8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#090c12]"
+                className="group inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-2.5 py-1.5 text-xs font-medium whitespace-nowrap text-ink-on-dark transition-colors hover:bg-white/[0.1] focus-visible:ring-2 focus-visible:ring-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian"
               >
-                <Globe className="h-3.5 w-3.5 text-[#00b4d8]" aria-hidden="true" />
+                <Globe className="h-3.5 w-3.5 text-cyan" aria-hidden="true" />
                 <span>{activeLocaleOption.shortLabel}</span>
                 <ChevronDown
-                  className="h-3.5 w-3.5 text-[#9ba4b5] transition-transform duration-200 group-data-[state=open]:rotate-180"
+                  className="h-3.5 w-3.5 text-ink-muted-on-dark transition-transform duration-200 group-data-[state=open]:rotate-180"
                   aria-hidden="true"
                 />
               </button>
@@ -214,7 +214,7 @@ export function Navbar() {
                 align="end"
                 sideOffset={8}
                 aria-label={messages.nav.languageLabel}
-                className="z-50 w-48 origin-top-right rounded-xl border border-white/[0.12] bg-[#111622] p-1.5 text-[#f4f6f9] shadow-2xl focus-visible:outline-none"
+                className="z-50 w-48 origin-top-right rounded-xl border border-white/[0.12] bg-obsidian-elevated p-1.5 text-ink-on-dark shadow-2xl focus-visible:outline-none"
               >
                 {LOCALE_OPTIONS.map((opt) => {
                   const isSelected = opt.code === locale;
@@ -222,20 +222,20 @@ export function Navbar() {
                     <DropdownMenu.Item
                       key={opt.code}
                       onSelect={() => setLocale(opt.code)}
-                      className={`flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs transition-colors select-none focus-visible:ring-2 focus-visible:ring-[#00b4d8] focus-visible:outline-none data-[highlighted]:bg-white/[0.08] data-[highlighted]:text-[#f4f6f9] data-[highlighted]:outline-none ${
+                      className={`flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs transition-colors select-none focus-visible:ring-2 focus-visible:ring-cyan focus-visible:outline-none data-[highlighted]:bg-white/[0.08] data-[highlighted]:text-ink-on-dark data-[highlighted]:outline-none ${
                         isSelected
-                          ? 'bg-white/[0.09] font-semibold text-[#f4f6f9]'
-                          : 'text-[#9ba4b5]'
+                          ? 'bg-white/[0.09] font-semibold text-ink-on-dark'
+                          : 'text-ink-muted-on-dark'
                       }`}
                     >
                       <div className="flex flex-col">
                         <span>{opt.nativeLabel}</span>
-                        <span className="font-mono text-[10px] font-medium text-[#9ba4b5]/75">
+                        <span className="font-mono text-[10px] font-medium text-ink-muted-on-dark/75">
                           {opt.regionTag}
                         </span>
                       </div>
                       {isSelected && (
-                        <Check className="h-3.5 w-3.5 shrink-0 text-[#00b4d8]" aria-hidden="true" />
+                        <Check className="h-3.5 w-3.5 shrink-0 text-cyan" aria-hidden="true" />
                       )}
                     </DropdownMenu.Item>
                   );
@@ -248,10 +248,10 @@ export function Navbar() {
             type="button"
             onClick={() => setEditMode((prev) => !prev)}
             aria-pressed={editMode}
-            className={`btn-tactile inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-[#00b4d8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#090c12] sm:px-3.5 ${
+            className={`btn-tactile inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian sm:px-3.5 ${
               editMode
-                ? 'bg-[#00b4d8] font-semibold text-[#090c12] hover:bg-[#22c5e6]'
-                : 'border border-white/15 bg-white/[0.05] font-medium text-[#f4f6f9] hover:bg-white/[0.1]'
+                ? 'bg-cyan font-semibold text-obsidian hover:bg-[#22c5e6]'
+                : 'border border-white/15 bg-white/[0.05] font-medium text-ink-on-dark hover:bg-white/[0.1]'
             }`}
           >
             <Pencil className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -261,9 +261,9 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => openDrawerAt('hero')}
-            className="btn-tactile hidden shrink-0 items-center gap-1.5 rounded-full bg-[#f4f6f9] px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap text-[#090c12] transition-colors hover:bg-white focus-visible:ring-2 focus-visible:ring-[#00b4d8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#090c12] sm:inline-flex"
+            className="btn-tactile hidden shrink-0 items-center gap-1.5 rounded-full bg-ink-on-dark px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap text-obsidian transition-colors hover:bg-white focus-visible:ring-2 focus-visible:ring-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian sm:inline-flex"
           >
-            <SlidersHorizontal className="h-3.5 w-3.5 shrink-0 text-[#0e7490]" aria-hidden="true" />
+            <SlidersHorizontal className="h-3.5 w-3.5 shrink-0 text-teal" aria-hidden="true" />
             <span>{messages.nav.dataStudio}</span>
           </button>
 
@@ -272,7 +272,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? messages.nav.menuClose : messages.nav.menuOpen}
-            className="inline-flex shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/[0.05] p-2 text-[#f4f6f9] transition-colors hover:bg-white/[0.1] focus-visible:ring-2 focus-visible:ring-[#00b4d8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#090c12] xl:hidden"
+            className="inline-flex shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/[0.05] p-2 text-ink-on-dark transition-colors hover:bg-white/[0.1] focus-visible:ring-2 focus-visible:ring-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian xl:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -280,7 +280,7 @@ export function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-white/[0.08] bg-[#090c12] px-4 py-3 text-[#f4f6f9] xl:hidden">
+        <div className="border-t border-white/[0.08] bg-obsidian px-4 py-3 text-ink-on-dark xl:hidden">
           <nav aria-label={messages.nav.ariaNav} className="grid grid-cols-2 gap-1.5">
             {navLinks.map((link) => {
               const isActive = activeId === link.id;
@@ -289,10 +289,10 @@ export function Navbar() {
                   key={link.id}
                   href={link.href}
                   onClick={() => handleNavClick(link.id)}
-                  className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-[#00b4d8] ${
+                  className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-cyan ${
                     isActive
-                      ? 'border border-white/[0.14] bg-white/[0.09] text-[#f4f6f9]'
-                      : 'text-[#9ba4b5] hover:bg-white/[0.05] hover:text-[#f4f6f9]'
+                      ? 'border border-white/[0.14] bg-white/[0.09] text-ink-on-dark'
+                      : 'text-ink-muted-on-dark hover:bg-white/[0.05] hover:text-ink-on-dark'
                   }`}
                 >
                   {link.label}
@@ -302,8 +302,8 @@ export function Navbar() {
           </nav>
 
           <div className="mt-3 border-t border-white/[0.08] pt-3">
-            <p className="mb-2 flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#9ba4b5]">
-              <Globe className="h-3.5 w-3.5 text-[#00b4d8]" aria-hidden="true" />
+            <p className="mb-2 flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted-on-dark">
+              <Globe className="h-3.5 w-3.5 text-cyan" aria-hidden="true" />
               <span>{messages.nav.languageLabel}</span>
             </p>
             <div className="grid grid-cols-3 gap-1.5">
@@ -315,10 +315,10 @@ export function Navbar() {
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => setLocale(opt.code)}
-                    className={`rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-[#00b4d8] ${
+                    className={`rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-cyan ${
                       isSelected
-                        ? 'border-[#00b4d8]/60 bg-[#00b4d8]/15 text-[#00b4d8]'
-                        : 'border-white/15 bg-white/[0.04] text-[#9ba4b5] hover:bg-white/[0.08] hover:text-[#f4f6f9]'
+                        ? 'border-cyan/60 bg-cyan/15 text-cyan'
+                        : 'border-white/15 bg-white/[0.04] text-ink-muted-on-dark hover:bg-white/[0.08] hover:text-ink-on-dark'
                     }`}
                   >
                     {opt.shortLabel}
@@ -335,9 +335,9 @@ export function Navbar() {
                 setMobileOpen(false);
                 openDrawerAt('hero');
               }}
-              className="btn-tactile flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#f4f6f9] px-3 py-2 text-xs font-semibold text-[#090c12] transition-colors hover:bg-white focus-visible:ring-2 focus-visible:ring-[#00b4d8]"
+              className="btn-tactile flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-ink-on-dark px-3 py-2 text-xs font-semibold text-obsidian transition-colors hover:bg-white focus-visible:ring-2 focus-visible:ring-cyan"
             >
-              <SlidersHorizontal className="h-3.5 w-3.5 text-[#0e7490]" aria-hidden="true" />
+              <SlidersHorizontal className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
               <span>{messages.nav.dataStudio}</span>
             </button>
           </div>

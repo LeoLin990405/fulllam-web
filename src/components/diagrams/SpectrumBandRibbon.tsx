@@ -1,4 +1,5 @@
 import { useSiteData } from '../../store/SiteDataContext';
+import { PALETTE } from '../../styles/palette';
 
 export interface SpectrumBandRibbonProps {
   minNm: number;
@@ -50,7 +51,7 @@ export function SpectrumBandRibbon({ minNm, maxNm }: SpectrumBandRibbonProps) {
       start: 315,
       end: 380,
       label: copy.uvaBand,
-      background: 'linear-gradient(90deg, #6d5ef6 0%, #8b7cff 100%)',
+      background: `linear-gradient(90deg, ${PALETTE.uv} 0%, ${PALETTE.uvBright} 100%)`,
       textColor: 'text-white',
     },
     {
@@ -97,10 +98,10 @@ export function SpectrumBandRibbon({ minNm, maxNm }: SpectrumBandRibbonProps) {
 
   return (
     <div
-      className="rounded-lg border border-white/[0.09] bg-[#090c12] px-3.5 py-2.5"
+      className="rounded-lg border border-hairline-on-dark bg-obsidian px-3.5 py-2.5"
       aria-label={copy.ribbonCaption}
     >
-      <div className="mb-1.5 flex items-center justify-between font-mono text-[10px] text-[#9ba4b5] tabular-nums">
+      <div className="mb-1.5 flex items-center justify-between font-mono text-[10px] text-ink-muted-on-dark tabular-nums">
         <span>{copy.ribbonCaption}</span>
         <span>
           {safeMin}–{safeMax} nm
@@ -128,7 +129,7 @@ export function SpectrumBandRibbon({ minNm, maxNm }: SpectrumBandRibbonProps) {
       </div>
 
       {/* Wavelength Scale Ticks */}
-      <div className="relative mt-1.5 h-4 w-full font-mono text-[10px] text-[#9ba4b5] tabular-nums">
+      <div className="relative mt-1.5 h-4 w-full font-mono text-[10px] text-ink-muted-on-dark tabular-nums">
         {visibleTicks.map((tick) => {
           const translateClass =
             tick.pct <= 4
@@ -145,7 +146,7 @@ export function SpectrumBandRibbon({ minNm, maxNm }: SpectrumBandRibbonProps) {
             >
               <span
                 className={`leading-none ${
-                  isCutoffTick ? 'font-semibold text-[#8b7cff]' : 'text-[#9ba4b5]'
+                  isCutoffTick ? 'font-semibold text-uv-bright' : 'text-ink-muted-on-dark'
                 }`}
               >
                 {tick.nm}

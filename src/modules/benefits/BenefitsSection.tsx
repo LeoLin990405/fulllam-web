@@ -116,14 +116,14 @@ export function BenefitsSection() {
     >
       <OpticalReveal>
         {/* Swiss Architectural 3x2 Hairline Grid */}
-        <div className="grid grid-cols-1 border-t border-l border-[#dce0d9] bg-white md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 border-t border-l border-rule bg-white md:grid-cols-2 lg:grid-cols-3">
           {benefits.map((item, index) => {
             const IconComponent = ICON_MAP[item.icon] ?? Sparkles;
             const indexMarker = String(index + 1).padStart(2, '0');
             return (
               <article
                 key={item.id}
-                className="group relative flex min-w-0 flex-col border-r border-b border-[#dce0d9] p-7 transition-colors hover:bg-[#fafbf9]"
+                className="group relative flex min-w-0 flex-col border-r border-b border-rule p-7 transition-colors hover:bg-[#fafbf9]"
               >
                 {editMode && benefits.length > 1 && (
                   <button
@@ -131,7 +131,7 @@ export function BenefitsSection() {
                     onClick={() => handleDeleteBenefit(item.id)}
                     title={messages.benefits.deleteTitle}
                     aria-label={`${messages.benefits.deleteTitle}: ${item.title}`}
-                    className="absolute top-3.5 right-3.5 rounded-md p-1.5 text-[#4a5260] transition-colors hover:bg-rose-50 hover:text-rose-600 focus-visible:ring-2 focus-visible:ring-rose-500"
+                    className="absolute top-3.5 right-3.5 rounded-md p-1.5 text-ink-muted transition-colors hover:bg-rose-50 hover:text-rose-600 focus-visible:ring-2 focus-visible:ring-rose-500"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -139,8 +139,8 @@ export function BenefitsSection() {
 
                 <div className="mb-5 flex items-center justify-between gap-3 pr-7">
                   <div className="flex items-center gap-2.5">
-                    <IconComponent className="h-5 w-5 text-[#0b0f17]" aria-hidden="true" />
-                    <span className="font-mono text-xs font-medium tabular-nums text-[#4a5260]">
+                    <IconComponent className="h-5 w-5 text-ink" aria-hidden="true" />
+                    <span className="font-mono text-xs font-medium tabular-nums text-ink-muted">
                       {indexMarker}
                     </span>
                   </div>
@@ -149,7 +149,7 @@ export function BenefitsSection() {
                     as="span"
                     value={item.metric}
                     onChange={(val) => handleUpdateBenefit(item.id, { metric: val })}
-                    className="font-mono text-xs font-semibold tabular-nums text-[#0e7490]"
+                    className="font-mono text-xs font-semibold tabular-nums text-teal"
                     ariaLabel={messages.common.editableAria}
                   />
                 </div>
@@ -158,7 +158,7 @@ export function BenefitsSection() {
                   as="h3"
                   value={item.title}
                   onChange={(val) => handleUpdateBenefit(item.id, { title: val })}
-                  className="font-display text-lg font-bold tracking-tight text-[#0b0f17]"
+                  className="font-display text-lg font-bold tracking-tight text-ink"
                   ariaLabel={messages.common.editableAria}
                 />
 
@@ -167,7 +167,7 @@ export function BenefitsSection() {
                   multiline
                   value={item.description}
                   onChange={(val) => handleUpdateBenefit(item.id, { description: val })}
-                  className="mt-2.5 max-w-[54ch] text-sm leading-relaxed text-[#4a5260]"
+                  className="mt-2.5 max-w-[54ch] text-sm leading-relaxed text-ink-muted"
                   ariaLabel={messages.common.editMultiAria}
                 />
               </article>
@@ -178,9 +178,9 @@ export function BenefitsSection() {
             <button
               type="button"
               onClick={handleAddBenefit}
-              className="flex min-h-[210px] flex-col items-center justify-center gap-2 border-r border-b border-dashed border-[#0e7490]/50 bg-[#f4f5f2]/60 p-7 text-[#0e7490] transition-colors hover:bg-[#0e7490]/[0.06] focus-visible:ring-2 focus-visible:ring-[#0e7490]"
+              className="flex min-h-[210px] flex-col items-center justify-center gap-2 border-r border-b border-dashed border-teal/50 bg-silica/60 p-7 text-teal transition-colors hover:bg-teal/[0.06] focus-visible:ring-2 focus-visible:ring-teal"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#0e7490]/30 bg-white text-[#0e7490]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-teal/30 bg-white text-teal">
                 <Plus className="h-4 w-4" />
               </span>
               <span className="text-sm font-semibold">+ {messages.benefits.addButton}</span>
@@ -189,18 +189,18 @@ export function BenefitsSection() {
         </div>
 
         {/* High-Contrast Light vs Obsidian Optical Comparison */}
-        <div className="mt-14 rounded-xl border border-[#dce0d9] bg-[#f4f5f2] p-6 sm:p-8">
+        <div className="mt-14 rounded-xl border border-rule bg-silica p-6 sm:p-8">
           <div className="mb-6 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
             <div>
-              <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#0e7490]">
-                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#0e7490]" />
+              <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-teal">
+                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-teal" />
                 Optical Interface Comparison
               </span>
-              <h3 className="font-display mt-1.5 text-xl font-bold tracking-tight text-[#0b0f17] sm:text-2xl">
+              <h3 className="font-display mt-1.5 text-xl font-bold tracking-tight text-ink sm:text-2xl">
                 {messages.benefits.comparisonHeading}
               </h3>
             </div>
-            <p className="font-mono text-xs text-[#4a5260]">{messages.benefits.bondedDiagramLabel}</p>
+            <p className="font-mono text-xs text-ink-muted">{messages.benefits.bondedDiagramLabel}</p>
           </div>
 
           <div className="mb-5">
@@ -209,7 +209,7 @@ export function BenefitsSection() {
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             {/* Conventional Air-Gap Panel */}
-            <div className="flex flex-col rounded-xl border border-[#dce0d9] bg-[#eceee9] p-6 text-[#0b0f17]">
+            <div className="flex flex-col rounded-xl border border-rule bg-[#eceee9] p-6 text-ink">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <EditableText
                   as="h4"
@@ -220,7 +220,7 @@ export function BenefitsSection() {
                       title: val,
                     })
                   }
-                  className="font-display text-base font-bold text-[#0b0f17]"
+                  className="font-display text-base font-bold text-ink"
                   ariaLabel={messages.common.editableAria}
                 />
                 <EditableText
@@ -232,7 +232,7 @@ export function BenefitsSection() {
                       badge: val,
                     })
                   }
-                  className="rounded border border-[#dce0d9] bg-white px-2.5 py-0.5 font-mono text-xs font-medium text-[#4a5260]"
+                  className="rounded border border-rule bg-white px-2.5 py-0.5 font-mono text-xs font-medium text-ink-muted"
                   ariaLabel={messages.common.editableAria}
                 />
               </div>
@@ -241,7 +241,7 @@ export function BenefitsSection() {
                 <FresnelCrossSectionSvg mode="conventional" angleDeg={angleDeg} />
               </div>
 
-              <ul className="space-y-2.5 text-sm text-[#4a5260]">
+              <ul className="space-y-2.5 text-sm text-ink-muted">
                 {comparison.conventional.points.map((point, idx) => (
                   <li key={idx} className="flex items-start gap-2.5">
                     <XCircle
@@ -262,7 +262,7 @@ export function BenefitsSection() {
                           onClick={() => handleRemovePoint('conventional', idx)}
                           title={messages.benefits.removeBulletTitle}
                           aria-label={messages.benefits.removeBulletTitle}
-                          className="rounded p-1 text-[#4a5260] transition-colors hover:bg-rose-50 hover:text-rose-600 focus-visible:ring-2 focus-visible:ring-rose-500"
+                          className="rounded p-1 text-ink-muted transition-colors hover:bg-rose-50 hover:text-rose-600 focus-visible:ring-2 focus-visible:ring-rose-500"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
@@ -276,7 +276,7 @@ export function BenefitsSection() {
                 <button
                   type="button"
                   onClick={() => handleAddPoint('conventional')}
-                  className="mt-4 inline-flex items-center gap-1 self-start rounded-lg border border-dashed border-[#0b0f17]/25 bg-white/70 px-3 py-1.5 text-xs font-medium text-[#4a5260] transition-colors hover:border-[#0e7490] hover:text-[#0e7490] focus-visible:ring-2 focus-visible:ring-[#0e7490]"
+                  className="mt-4 inline-flex items-center gap-1 self-start rounded-lg border border-dashed border-ink/25 bg-white/70 px-3 py-1.5 text-xs font-medium text-ink-muted transition-colors hover:border-teal hover:text-teal focus-visible:ring-2 focus-visible:ring-teal"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span>{messages.benefits.addBulletLabel}</span>
@@ -285,7 +285,7 @@ export function BenefitsSection() {
             </div>
 
             {/* Full Lamination Obsidian Panel */}
-            <div className="flex flex-col rounded-xl border border-white/[0.09] bg-[#090c12] p-6 text-[#f4f6f9]">
+            <div className="flex flex-col rounded-xl border border-hairline-on-dark bg-obsidian p-6 text-ink-on-dark">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <EditableText
                   as="h4"
@@ -296,7 +296,7 @@ export function BenefitsSection() {
                       title: val,
                     })
                   }
-                  className="font-display text-base font-bold text-[#f4f6f9] hover:!bg-white/10"
+                  className="font-display text-base font-bold text-ink-on-dark hover:!bg-white/10"
                   ariaLabel={messages.common.editableAria}
                 />
                 <EditableText
@@ -308,7 +308,7 @@ export function BenefitsSection() {
                       badge: val,
                     })
                   }
-                  className="rounded border border-[#00b4d8]/40 bg-[#00b4d8]/10 px-2.5 py-0.5 font-mono text-xs font-semibold text-[#00b4d8] hover:!bg-white/10"
+                  className="rounded border border-cyan/40 bg-cyan/10 px-2.5 py-0.5 font-mono text-xs font-semibold text-cyan hover:!bg-white/10"
                   ariaLabel={messages.common.editableAria}
                 />
               </div>
@@ -321,7 +321,7 @@ export function BenefitsSection() {
                 {comparison.fullLamination.points.map((point, idx) => (
                   <li key={idx} className="flex items-start gap-2.5">
                     <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#00b4d8]"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-cyan"
                       aria-hidden="true"
                     />
                     <div className="flex flex-1 items-start justify-between gap-2">
@@ -338,7 +338,7 @@ export function BenefitsSection() {
                           onClick={() => handleRemovePoint('fullLamination', idx)}
                           title={messages.benefits.removeBulletTitle}
                           aria-label={messages.benefits.removeBulletTitle}
-                          className="rounded p-1 text-[#9ba4b5] transition-colors hover:bg-rose-500/20 hover:text-rose-300 focus-visible:ring-2 focus-visible:ring-rose-400"
+                          className="rounded p-1 text-ink-muted-on-dark transition-colors hover:bg-rose-500/20 hover:text-rose-300 focus-visible:ring-2 focus-visible:ring-rose-400"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
@@ -352,7 +352,7 @@ export function BenefitsSection() {
                 <button
                   type="button"
                   onClick={() => handleAddPoint('fullLamination')}
-                  className="mt-4 inline-flex items-center gap-1 self-start rounded-lg border border-dashed border-white/20 px-3 py-1.5 text-xs font-medium text-[#00b4d8] transition-colors hover:border-[#00b4d8]/60 hover:bg-white/[0.05] focus-visible:ring-2 focus-visible:ring-[#00b4d8]"
+                  className="mt-4 inline-flex items-center gap-1 self-start rounded-lg border border-dashed border-white/20 px-3 py-1.5 text-xs font-medium text-cyan transition-colors hover:border-cyan/60 hover:bg-white/[0.05] focus-visible:ring-2 focus-visible:ring-cyan"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span>{messages.benefits.addBulletLabel}</span>

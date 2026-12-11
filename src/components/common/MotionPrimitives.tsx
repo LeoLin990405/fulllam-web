@@ -20,7 +20,7 @@ export function ScrollProgressBar({ className = '' }: ScrollProgressBarProps) {
     <motion.div
       aria-hidden="true"
       style={{ scaleX }}
-      className={`pointer-events-none fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-gradient-to-r from-[#00b4d8] via-[#6d5ef6] to-[#00b4d8] ${className}`}
+      className={`pointer-events-none fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-gradient-to-r from-cyan via-uv to-cyan ${className}`}
     />
   );
 }
@@ -88,7 +88,7 @@ export function OpticalSurfaceCard({
     <motion.div
       whileHover={hoverLift ? { y: -2 } : undefined}
       transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-      className={`rounded-xl border border-[#dce0d9] bg-white ${className}`}
+      className={`rounded-xl border border-rule bg-white ${className}`}
     >
       {children}
     </motion.div>

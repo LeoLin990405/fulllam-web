@@ -1,6 +1,7 @@
 import type { SiteData } from '../../types/siteData';
 import { IMAGE_CATALOG } from '../imageCatalog';
 import { DEFAULT_SPECTRUM_POINTS } from '../defaultSpectrum';
+import { PALETTE } from '../../styles/palette';
 
 export const ZH_CN_SITE_DATA: SiteData = {
   version: 1,
@@ -437,7 +438,7 @@ export const ZH_CN_SITE_DATA: SiteData = {
     thicknessUm: 25,
     minNm: 280,
     maxNm: 800,
-    lineColor: '#00b4d8',
+    lineColor: PALETTE.cyan,
     showUvCutoffGuide: true,
     sourceFileName: 'data1.xlsx',
     points: DEFAULT_SPECTRUM_POINTS,

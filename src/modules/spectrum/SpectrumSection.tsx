@@ -25,199 +25,19 @@ import {
 import { SectionShell } from '../../components/common/SectionShell';
 import { SpectrumBandRibbon } from '../../components/diagrams/SpectrumBandRibbon';
 import { useSiteData } from '../../store/SiteDataContext';
-import type { SpectrumPoint } from '../../types/siteData';
 import {
   exportSpectrumToXlsx,
   fetchPublicSpectrum,
   parseSpectrumFile,
 } from '../../utils/excelParser';
+import { PALETTE } from '../../styles/palette';
+import { buildReferenceCurvePoints, drawRoundedRectPath, hexToRgba, findNearestPoint, computeLambda50 } from './spectrumMath';
+import { EditableNumericCell } from './EditableNumericCell';
 
-const COLOR_SWATCHES = ['#00b4d8', '#8b7cff', '#34d399', '#f59e0b'] as const;
+const COLOR_SWATCHES = [PALETTE.cyan, PALETTE.uvBright, '#34d399', '#f59e0b'] as const;
 
 type DataFilterTab = 'uv-transition' | 'all';
 
-const STANDARD_CLEAR_OCA_ANCHORS: readonly SpectrumPoint[] = [
-  { nm: 190, transmittance: 18.0 },
-  { nm: 220, transmittance: 48.0 },
-  { nm: 250, transmittance: 72.0 },
-  { nm: 270, transmittance: 82.0 },
-  { nm: 280, transmittance: 86.0 },
-  { nm: 300, transmittance: 89.5 },
-  { nm: 320, transmittance: 92.0 },
-  { nm: 340, transmittance: 95.0 },
-  { nm: 360, transmittance: 97.2 },
-  { nm: 380, transmittance: 98.5 },
-  { nm: 400, transmittance: 99.1 },
-  { nm: 420, transmittance: 99.2 },
-  { nm: 500, transmittance: 99.2 },
-  { nm: 600, transmittance: 99.2 },
-  { nm: 700, transmittance: 99.2 },
-  { nm: 800, transmittance: 99.2 },
-  { nm: 1000, transmittance: 99.2 },
-];
-
-function interpolateClearOcaAt(nm: number): number {
-  const anchors = STANDARD_CLEAR_OCA_ANCHORS;
-  if (nm <= anchors[0].nm) return anchors[0].transmittance;
-  const last = anchors[anchors.length - 1];
-  if (nm >= last.nm) return last.transmittance;
-  for (let i = 0; i < anchors.length - 1; i++) {
-    const a = anchors[i];
-    const b = anchors[i + 1];
-    if (nm >= a.nm && nm <= b.nm) {
-      const ratio = (nm - a.nm) / (b.nm - a.nm);
-      return a.transmittance + ratio * (b.transmittance - a.transmittance);
-    }
-  }
-  return last.transmittance;
-}
-
-function buildReferenceCurvePoints(minNm: number, maxNm: number): { x: number; y: number }[] {
-  const interior = STANDARD_CLEAR_OCA_ANCHORS.filter(
-    (pt) => pt.nm > minNm && pt.nm < maxNm
-  ).map((pt) => ({ x: pt.nm, y: pt.transmittance }));
-
-  return [
-    { x: minNm, y: interpolateClearOcaAt(minNm) },
-    ...interior,
-    { x: maxNm, y: interpolateClearOcaAt(maxNm) },
-  ];
-}
-
-function drawRoundedRectPath(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  width: number,
-  height: number,
-  radius: number
-) {
-  const r = Math.min(radius, width / 2, height / 2);
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.lineTo(x + width - r, y);
-  ctx.quadraticCurveTo(x + width, y, x + width, y + r);
-  ctx.lineTo(x + width, y + height - r);
-  ctx.quadraticCurveTo(x + width, y + height, x + width - r, y + height);
-  ctx.lineTo(x + r, y + height);
-  ctx.quadraticCurveTo(x, y + height, x, y + height - r);
-  ctx.lineTo(x, y + r);
-  ctx.quadraticCurveTo(x, y, x + r, y);
-  ctx.closePath();
-}
-
-function hexToRgba(hex: string, alpha: number): string {
-  const clean = hex.replace('#', '');
-  if (clean.length !== 6) return `rgba(0, 180, 216, ${alpha})`;
-  const r = Number.parseInt(clean.slice(0, 2), 16);
-  const g = Number.parseInt(clean.slice(2, 4), 16);
-  const b = Number.parseInt(clean.slice(4, 6), 16);
-  if ([r, g, b].some((v) => Number.isNaN(v))) {
-    return `rgba(0, 180, 216, ${alpha})`;
-  }
-  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
-}
-
-function findNearestPoint(
-  points: SpectrumPoint[],
-  targetNm: number
-): SpectrumPoint | null {
-  if (!points.length) return null;
-  let best = points[0];
-  let bestDiff = Math.abs(best.nm - targetNm);
-  for (let i = 1; i < points.length; i++) {
-    const diff = Math.abs(points[i].nm - targetNm);
-    if (diff < bestDiff) {
-      best = points[i];
-      bestDiff = diff;
-    }
-  }
-  return best;
-}
-
-function computeLambda50(sortedPoints: SpectrumPoint[]): number | null {
-  for (let i = 0; i < sortedPoints.length - 1; i++) {
-    const p1 = sortedPoints[i];
-    const p2 = sortedPoints[i + 1];
-    if (p2.nm < 300 || p1.nm > 450) continue;
-
-    const d1 = p1.transmittance - 50;
-    const d2 = p2.transmittance - 50;
-    if (d1 === 0) return p1.nm;
-    if ((d1 < 0 && d2 >= 0) || (d1 > 0 && d2 <= 0)) {
-      const span = p2.transmittance - p1.transmittance;
-      if (span === 0) continue;
-      const nm50 = p1.nm + ((50 - p1.transmittance) / span) * (p2.nm - p1.nm);
-      if (nm50 >= 300 && nm50 <= 450) {
-        return nm50;
-      }
-    }
-  }
-  return null;
-}
-
-interface EditableNumericCellProps {
-  value: number;
-  min?: number;
-  max?: number;
-  step?: number;
-  ariaLabel: string;
-  onCommit: (next: number) => void;
-}
-
-function EditableNumericCell({
-  value,
-  min,
-  max,
-  step = 0.5,
-  ariaLabel,
-  onCommit,
-}: EditableNumericCellProps) {
-  const [draft, setDraft] = useState(String(value));
-
-  useEffect(() => {
-    setDraft(String(value));
-  }, [value]);
-
-  const commit = () => {
-    const parsed = Number(draft);
-    if (!Number.isFinite(parsed)) {
-      setDraft(String(value));
-      return;
-    }
-    let clamped = parsed;
-    if (typeof min === 'number') clamped = Math.max(min, clamped);
-    if (typeof max === 'number') clamped = Math.min(max, clamped);
-    const rounded = Math.round(clamped * 100) / 100;
-    setDraft(String(rounded));
-    if (rounded !== value) {
-      onCommit(rounded);
-    }
-  };
-
-  return (
-    <input
-      type="number"
-      step={step}
-      min={min}
-      max={max}
-      aria-label={ariaLabel}
-      value={draft}
-      onChange={(e) => setDraft(e.target.value)}
-      onBlur={commit}
-      onKeyDown={(e) => {
-        if (e.nativeEvent.isComposing || e.keyCode === 229) return;
-        if (e.key === 'Enter') {
-          e.currentTarget.blur();
-        } else if (e.key === 'Escape') {
-          setDraft(String(value));
-          e.currentTarget.blur();
-        }
-      }}
-      className="w-24 rounded-md border border-white/[0.14] bg-[#111622] px-2 py-1 font-mono text-xs text-[#f4f6f9] tabular-nums transition-colors focus:border-[#00b4d8] focus-visible:ring-2 focus-visible:ring-[#00b4d8]"
-    />
-  );
-}
 
 export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
   const { data, messages, updateData, showToast } = useSiteData();
@@ -311,7 +131,7 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
 
     const minNm = Math.min(spectrum.minNm, spectrum.maxNm);
     const maxNm = Math.max(spectrum.minNm, spectrum.maxNm);
-    const lineColor = spectrum.lineColor || '#00b4d8';
+    const lineColor = spectrum.lineColor || PALETTE.cyan;
     const showGuide = spectrum.showUvCutoffGuide;
     const enhancedMsgs = messages.diagrams.spectrumEnhanced;
     const lambda50 = computeLambda50(sortedPoints);
@@ -352,8 +172,8 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
         }
 
         const markers = [
-          { nm: 380, label: specMsgs.uvGuide380Label, color: '#8b7cff' },
-          { nm: 400, label: specMsgs.uvGuide400Label, color: '#00b4d8' },
+          { nm: 380, label: specMsgs.uvGuide380Label, color: PALETTE.uvBright },
+          { nm: 400, label: specMsgs.uvGuide400Label, color: PALETTE.cyan },
         ];
 
         markers.forEach((marker) => {
@@ -431,10 +251,10 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
 
         ctx.beginPath();
         ctx.arc(x50, y50, 4.2, 0, Math.PI * 2);
-        ctx.fillStyle = '#00b4d8';
+        ctx.fillStyle = PALETTE.cyan;
         ctx.fill();
         ctx.lineWidth = 1.8;
-        ctx.strokeStyle = '#f4f6f9';
+        ctx.strokeStyle = PALETTE.inkOnDark;
         ctx.stroke();
 
         // Coordinate callout pill positioned cleanly without clipping
@@ -462,7 +282,7 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
         ctx.strokeStyle = 'rgba(0, 180, 216, 0.6)';
         ctx.stroke();
 
-        ctx.fillStyle = '#f4f6f9';
+        ctx.fillStyle = PALETTE.inkOnDark;
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
         ctx.fillText(labelText, boxX + padX, boxY + boxH / 2 + 0.5);
@@ -535,7 +355,7 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
           title: {
             display: true,
             text: `${spectrum.chartTitle || specMsgs.chartTitleLabel}  ·  ${spectrum.materialName} (${spectrum.thicknessUm} μm)`,
-            color: '#f4f6f9',
+            color: PALETTE.inkOnDark,
             font: {
               size: 15,
               weight: 'bold',
@@ -551,7 +371,7 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
             labels: {
               usePointStyle: true,
               boxWidth: 8,
-              color: '#9ba4b5',
+              color: PALETTE.inkMutedOnDark,
               font: { size: 12 },
             },
           },
@@ -559,8 +379,8 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
             backgroundColor: 'rgba(9, 12, 18, 0.94)',
             borderColor: 'rgba(255, 255, 255, 0.14)',
             borderWidth: 1,
-            titleColor: '#f4f6f9',
-            bodyColor: '#9ba4b5',
+            titleColor: PALETTE.inkOnDark,
+            bodyColor: PALETTE.inkMutedOnDark,
             padding: 10,
             cornerRadius: 8,
             callbacks: {
@@ -585,14 +405,14 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
             title: {
               display: true,
               text: specMsgs.chartXAxis,
-              color: '#9ba4b5',
+              color: PALETTE.inkMutedOnDark,
               font: { size: 12, weight: 'bold' },
             },
             grid: {
               color: 'rgba(255, 255, 255, 0.07)',
             },
             ticks: {
-              color: '#9ba4b5',
+              color: PALETTE.inkMutedOnDark,
               maxTicksLimit: 12,
             },
           },
@@ -602,14 +422,14 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
             title: {
               display: true,
               text: specMsgs.chartYAxis,
-              color: '#9ba4b5',
+              color: PALETTE.inkMutedOnDark,
               font: { size: 12, weight: 'bold' },
             },
             grid: {
               color: 'rgba(255, 255, 255, 0.07)',
             },
             ticks: {
-              color: '#9ba4b5',
+              color: PALETTE.inkMutedOnDark,
               stepSize: 20,
               callback: (value) => `${value}%`,
             },
@@ -785,7 +605,7 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
       tooltip: specMsgs.kpiTooltips[0],
       value: kpis.uvA380,
       note: kpis.uvA380Note,
-      valueClass: 'text-[#8b7cff]',
+      valueClass: 'text-uv-bright',
       colSpanClass: '',
       truncateNote: false,
     },
@@ -794,7 +614,7 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
       tooltip: specMsgs.kpiTooltips[1],
       value: kpis.blue400,
       note: kpis.blue400Note,
-      valueClass: 'text-[#00b4d8]',
+      valueClass: 'text-cyan',
       colSpanClass: '',
       truncateNote: false,
     },
@@ -812,7 +632,7 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
       tooltip: specMsgs.kpiTooltips[3],
       value: kpis.lambda50,
       note: '300–450 nm',
-      valueClass: 'text-[#f4f6f9]',
+      valueClass: 'text-ink-on-dark',
       colSpanClass: '',
       truncateNote: false,
     },
@@ -821,7 +641,7 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
       tooltip: specMsgs.kpiTooltips[4],
       value: kpis.sampleCount,
       note: spectrum.sourceFileName,
-      valueClass: 'text-[#f4f6f9]',
+      valueClass: 'text-ink-on-dark',
       colSpanClass: 'col-span-2 sm:col-span-1',
       truncateNote: true,
     },
@@ -852,13 +672,13 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
           {kpiCards.map((card, idx) => (
             <div
               key={idx}
-              className={`${card.colSpanClass} rounded-xl border border-white/[0.09] bg-[#111622] p-4`}
+              className={`${card.colSpanClass} rounded-xl border border-hairline-on-dark bg-obsidian-elevated p-4`}
             >
               <Tooltip.Root>
                 <Tooltip.Trigger asChild>
                   <button
                     type="button"
-                    className="inline-flex cursor-help items-center rounded-sm text-left text-xs font-medium text-[#9ba4b5] underline decoration-white/25 decoration-dotted underline-offset-4 transition-colors hover:text-[#f4f6f9] focus-visible:ring-2 focus-visible:ring-[#00b4d8]"
+                    className="inline-flex cursor-help items-center rounded-sm text-left text-xs font-medium text-ink-muted-on-dark underline decoration-white/25 decoration-dotted underline-offset-4 transition-colors hover:text-ink-on-dark focus-visible:ring-2 focus-visible:ring-cyan"
                   >
                     {card.label}
                   </button>
@@ -866,10 +686,10 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
                 <Tooltip.Portal>
                   <Tooltip.Content
                     sideOffset={6}
-                    className="z-50 max-w-xs rounded-lg border border-white/15 bg-[#111622] px-3 py-2 text-xs leading-relaxed text-[#f4f6f9] shadow-xl"
+                    className="z-50 max-w-xs rounded-lg border border-white/15 bg-obsidian-elevated px-3 py-2 text-xs leading-relaxed text-ink-on-dark shadow-xl"
                   >
                     {card.tooltip}
-                    <Tooltip.Arrow className="fill-[#111622]" />
+                    <Tooltip.Arrow className="fill-obsidian-elevated" />
                   </Tooltip.Content>
                 </Tooltip.Portal>
               </Tooltip.Root>
@@ -879,7 +699,7 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
                 {card.value}
               </p>
               <p
-                className={`mt-0.5 font-mono text-[11px] text-[#9ba4b5]/80 tabular-nums ${
+                className={`mt-0.5 font-mono text-[11px] text-ink-muted-on-dark/80 tabular-nums ${
                   card.truncateNote ? 'truncate' : ''
                 }`}
               >
@@ -890,12 +710,12 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
         </div>
 
         {/* Interactive Toolbar & Dark Spectrophotometer Instrument Bench */}
-        <div className="overflow-hidden rounded-xl border border-white/[0.09] bg-[#111622]">
+        <div className="overflow-hidden rounded-xl border border-hairline-on-dark bg-obsidian-elevated">
           {/* Always-accessible Dark Controls Bar */}
           <div className="space-y-4 border-b border-white/[0.08] p-4 sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#f4f6f9]">
-                <SlidersHorizontal className="h-4 w-4 text-[#00b4d8]" aria-hidden="true" />
+              <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-ink-on-dark">
+                <SlidersHorizontal className="h-4 w-4 text-cyan" aria-hidden="true" />
                 <span>{specMsgs.controlsTitle}</span>
               </div>
 
@@ -911,7 +731,7 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="btn-tactile inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#f4f6f9] px-3 py-1.5 text-xs font-semibold text-[#090c12] transition-colors hover:bg-white"
+                  className="btn-tactile inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-ink-on-dark px-3 py-1.5 text-xs font-semibold text-obsidian transition-colors hover:bg-white"
                 >
                   <Upload className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{specMsgs.importExcelBtn}</span>
@@ -921,7 +741,7 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
                   type="button"
                   onClick={handleReloadDefault}
                   disabled={isReloading}
-                  className="btn-tactile inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/[0.14] bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-[#f4f6f9] transition-colors hover:bg-white/[0.09] disabled:opacity-60"
+                  className="btn-tactile inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/[0.14] bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-ink-on-dark transition-colors hover:bg-white/[0.09] disabled:opacity-60"
                 >
                   <RefreshCw
                     className={`h-3.5 w-3.5 ${isReloading ? 'animate-spin' : ''}`}
@@ -933,7 +753,7 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
                 <button
                   type="button"
                   onClick={handleExportXlsx}
-                  className="btn-tactile inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/[0.14] bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-[#f4f6f9] transition-colors hover:bg-white/[0.09]"
+                  className="btn-tactile inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/[0.14] bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-ink-on-dark transition-colors hover:bg-white/[0.09]"
                 >
                   <FileSpreadsheet className="h-3.5 w-3.5 text-[#34d399]" aria-hidden="true" />
                   <span>{specMsgs.exportXlsxBtn}</span>
@@ -942,9 +762,9 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
                 <button
                   type="button"
                   onClick={handleExportPng}
-                  className="btn-tactile inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/[0.14] bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-[#f4f6f9] transition-colors hover:bg-white/[0.09]"
+                  className="btn-tactile inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/[0.14] bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-ink-on-dark transition-colors hover:bg-white/[0.09]"
                 >
-                  <ImageDown className="h-3.5 w-3.5 text-[#00b4d8]" aria-hidden="true" />
+                  <ImageDown className="h-3.5 w-3.5 text-cyan" aria-hidden="true" />
                   <span>{specMsgs.exportPngBtn}</span>
                 </button>
               </div>
@@ -953,7 +773,7 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
             {/* Quick Parameter Inputs */}
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-6">
               <label className="block lg:col-span-2">
-                <span className="mb-1 block text-[11px] font-medium text-[#9ba4b5]">
+                <span className="mb-1 block text-[11px] font-medium text-ink-muted-on-dark">
                   {specMsgs.chartTitleLabel}
                 </span>
                 <input
@@ -965,12 +785,12 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
                       chartTitle: e.target.value,
                     }))
                   }
-                  className="w-full rounded-lg border border-white/[0.14] bg-[#111622] px-3 py-1.5 text-xs text-[#f4f6f9] transition-colors focus:border-[#00b4d8] focus-visible:ring-2 focus-visible:ring-[#00b4d8]"
+                  className="w-full rounded-lg border border-white/[0.14] bg-obsidian-elevated px-3 py-1.5 text-xs text-ink-on-dark transition-colors focus:border-cyan focus-visible:ring-2 focus-visible:ring-cyan"
                 />
               </label>
 
               <label className="block">
-                <span className="mb-1 block text-[11px] font-medium text-[#9ba4b5]">
+                <span className="mb-1 block text-[11px] font-medium text-ink-muted-on-dark">
                   {specMsgs.materialLabel}
                 </span>
                 <input
@@ -982,12 +802,12 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
                       materialName: e.target.value,
                     }))
                   }
-                  className="w-full rounded-lg border border-white/[0.14] bg-[#111622] px-3 py-1.5 text-xs text-[#f4f6f9] transition-colors focus:border-[#00b4d8] focus-visible:ring-2 focus-visible:ring-[#00b4d8]"
+                  className="w-full rounded-lg border border-white/[0.14] bg-obsidian-elevated px-3 py-1.5 text-xs text-ink-on-dark transition-colors focus:border-cyan focus-visible:ring-2 focus-visible:ring-cyan"
                 />
               </label>
 
               <label className="block">
-                <span className="mb-1 block text-[11px] font-medium text-[#9ba4b5]">
+                <span className="mb-1 block text-[11px] font-medium text-ink-muted-on-dark">
                   {specMsgs.thicknessLabel}
                 </span>
                 <input
@@ -1004,12 +824,12 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
                       }));
                     }
                   }}
-                  className="w-full rounded-lg border border-white/[0.14] bg-[#111622] px-3 py-1.5 font-mono text-xs text-[#f4f6f9] tabular-nums transition-colors focus:border-[#00b4d8] focus-visible:ring-2 focus-visible:ring-[#00b4d8]"
+                  className="w-full rounded-lg border border-white/[0.14] bg-obsidian-elevated px-3 py-1.5 font-mono text-xs text-ink-on-dark tabular-nums transition-colors focus:border-cyan focus-visible:ring-2 focus-visible:ring-cyan"
                 />
               </label>
 
               <div className="lg:col-span-2">
-                <span className="mb-1 block text-[11px] font-medium text-[#9ba4b5]">
+                <span className="mb-1 block text-[11px] font-medium text-ink-muted-on-dark">
                   {specMsgs.minNmLabel} / {specMsgs.maxNmLabel}
                 </span>
                 <div className="flex flex-wrap items-center gap-1.5">
@@ -1023,9 +843,9 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
                         updateSpectrum((current) => ({ ...current, minNm: next }));
                       }
                     }}
-                    className="w-20 rounded-lg border border-white/[0.14] bg-[#111622] px-2.5 py-1.5 font-mono text-xs text-[#f4f6f9] tabular-nums transition-colors focus:border-[#00b4d8] focus-visible:ring-2 focus-visible:ring-[#00b4d8]"
+                    className="w-20 rounded-lg border border-white/[0.14] bg-obsidian-elevated px-2.5 py-1.5 font-mono text-xs text-ink-on-dark tabular-nums transition-colors focus:border-cyan focus-visible:ring-2 focus-visible:ring-cyan"
                   />
-                  <span className="text-xs text-[#9ba4b5]">–</span>
+                  <span className="text-xs text-ink-muted-on-dark">–</span>
                   <input
                     type="number"
                     aria-label={specMsgs.maxNmLabel}
@@ -1036,7 +856,7 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
                         updateSpectrum((current) => ({ ...current, maxNm: next }));
                       }
                     }}
-                    className="w-20 rounded-lg border border-white/[0.14] bg-[#111622] px-2.5 py-1.5 font-mono text-xs text-[#f4f6f9] tabular-nums transition-colors focus:border-[#00b4d8] focus-visible:ring-2 focus-visible:ring-[#00b4d8]"
+                    className="w-20 rounded-lg border border-white/[0.14] bg-obsidian-elevated px-2.5 py-1.5 font-mono text-xs text-ink-on-dark tabular-nums transition-colors focus:border-cyan focus-visible:ring-2 focus-visible:ring-cyan"
                   />
                   <button
                     type="button"
@@ -1049,8 +869,8 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
                     }
                     className={`btn-tactile cursor-pointer rounded-md px-2.5 py-1 font-mono text-[11px] font-medium transition-colors ${
                       spectrum.minNm === 280 && spectrum.maxNm === 800
-                        ? 'bg-[#f4f6f9] text-[#090c12]'
-                        : 'border border-white/[0.14] bg-white/[0.04] text-[#9ba4b5] hover:bg-white/[0.09] hover:text-[#f4f6f9]'
+                        ? 'bg-ink-on-dark text-obsidian'
+                        : 'border border-white/[0.14] bg-white/[0.04] text-ink-muted-on-dark hover:bg-white/[0.09] hover:text-ink-on-dark'
                     }`}
                   >
                     {specMsgs.preset280Label}
@@ -1066,8 +886,8 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
                     }
                     className={`btn-tactile cursor-pointer rounded-md px-2.5 py-1 font-mono text-[11px] font-medium transition-colors ${
                       spectrum.minNm === 190 && spectrum.maxNm === 800
-                        ? 'bg-[#f4f6f9] text-[#090c12]'
-                        : 'border border-white/[0.14] bg-white/[0.04] text-[#9ba4b5] hover:bg-white/[0.09] hover:text-[#f4f6f9]'
+                        ? 'bg-ink-on-dark text-obsidian'
+                        : 'border border-white/[0.14] bg-white/[0.04] text-ink-muted-on-dark hover:bg-white/[0.09] hover:text-ink-on-dark'
                     }`}
                   >
                     {specMsgs.preset190Label}
@@ -1079,7 +899,7 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
             {/* Swatches & UV Guide Toggle */}
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
               <div className="flex items-center gap-2.5">
-                <span className="text-xs font-medium text-[#9ba4b5]">
+                <span className="text-xs font-medium text-ink-muted-on-dark">
                   {specMsgs.colorLabel}:
                 </span>
                 <div className="flex items-center gap-2">
@@ -1100,7 +920,7 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
                         style={{ backgroundColor: hex }}
                         className={`h-6 w-6 cursor-pointer rounded-full transition-opacity ${
                           active
-                            ? 'ring-2 ring-[#f4f6f9] ring-offset-2 ring-offset-[#111622]'
+                            ? 'ring-2 ring-ink-on-dark ring-offset-2 ring-offset-obsidian-elevated'
                             : 'opacity-80 hover:opacity-100'
                         }`}
                       />
@@ -1110,17 +930,17 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-white/[0.14] bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-[#f4f6f9] transition-colors select-none hover:bg-white/[0.09]">
+                <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-white/[0.14] bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-ink-on-dark transition-colors select-none hover:bg-white/[0.09]">
                   <input
                     type="checkbox"
                     checked={showRefCurve}
                     onChange={(e) => setShowRefCurve(e.target.checked)}
-                    className="h-3.5 w-3.5 rounded border-white/25 bg-[#090c12] accent-[#64748b] focus-visible:ring-[#00b4d8]"
+                    className="h-3.5 w-3.5 rounded border-white/25 bg-obsidian accent-[#64748b] focus-visible:ring-cyan"
                   />
                   <span>{messages.diagrams.spectrumEnhanced.compareRefToggle}</span>
                 </label>
 
-                <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-white/[0.14] bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-[#f4f6f9] transition-colors select-none hover:bg-white/[0.09]">
+                <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-white/[0.14] bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-ink-on-dark transition-colors select-none hover:bg-white/[0.09]">
                   <input
                     type="checkbox"
                     checked={spectrum.showUvCutoffGuide}
@@ -1130,7 +950,7 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
                         showUvCutoffGuide: e.target.checked,
                       }))
                     }
-                    className="h-3.5 w-3.5 rounded border-white/25 bg-[#090c12] accent-[#8b7cff] focus-visible:ring-[#00b4d8]"
+                    className="h-3.5 w-3.5 rounded border-white/25 bg-obsidian accent-uv-bright focus-visible:ring-cyan"
                   />
                   <span>{specMsgs.uvGuideToggle}</span>
                 </label>
@@ -1152,19 +972,19 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
           </div>
 
           {/* Collapsible Live Data Points Table */}
-          <div className="border-t border-white/[0.08] bg-[#090c12]/60">
+          <div className="border-t border-white/[0.08] bg-obsidian/60">
             <button
               type="button"
               onClick={() => setTableExpanded((prev) => !prev)}
               className="flex w-full cursor-pointer items-center justify-between px-5 py-3.5 text-left transition-colors hover:bg-white/[0.04]"
             >
-              <span className="font-display text-sm font-semibold text-[#f4f6f9]">
+              <span className="font-display text-sm font-semibold text-ink-on-dark">
                 {tableExpanded ? specMsgs.tableToggleHide : specMsgs.tableToggleShow}
               </span>
               {tableExpanded ? (
-                <ChevronUp className="h-4 w-4 text-[#9ba4b5]" aria-hidden="true" />
+                <ChevronUp className="h-4 w-4 text-ink-muted-on-dark" aria-hidden="true" />
               ) : (
-                <ChevronDown className="h-4 w-4 text-[#9ba4b5]" aria-hidden="true" />
+                <ChevronDown className="h-4 w-4 text-ink-muted-on-dark" aria-hidden="true" />
               )}
             </button>
 
@@ -1182,8 +1002,8 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
                       }}
                       className={`btn-tactile cursor-pointer rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
                         filterTab === 'uv-transition' && !searchPrefix.trim()
-                          ? 'bg-[#f4f6f9] text-[#090c12]'
-                          : 'border border-white/[0.14] bg-white/[0.04] text-[#9ba4b5] hover:bg-white/[0.09] hover:text-[#f4f6f9]'
+                          ? 'bg-ink-on-dark text-obsidian'
+                          : 'border border-white/[0.14] bg-white/[0.04] text-ink-muted-on-dark hover:bg-white/[0.09] hover:text-ink-on-dark'
                       }`}
                     >
                       {specMsgs.tabUvTransition}
@@ -1197,8 +1017,8 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
                       }}
                       className={`btn-tactile cursor-pointer rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
                         filterTab === 'all' && !searchPrefix.trim()
-                          ? 'bg-[#f4f6f9] text-[#090c12]'
-                          : 'border border-white/[0.14] bg-white/[0.04] text-[#9ba4b5] hover:bg-white/[0.09] hover:text-[#f4f6f9]'
+                          ? 'bg-ink-on-dark text-obsidian'
+                          : 'border border-white/[0.14] bg-white/[0.04] text-ink-muted-on-dark hover:bg-white/[0.09] hover:text-ink-on-dark'
                       }`}
                     >
                       {specMsgs.tabAllPoints} ({filteredPoints.length})
@@ -1206,7 +1026,7 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
 
                     <div className="relative">
                       <Search
-                        className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#9ba4b5]"
+                        className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-ink-muted-on-dark"
                         aria-hidden="true"
                       />
                       <input
@@ -1219,7 +1039,7 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
                           setShowAllRows(false);
                         }}
                         placeholder={specMsgs.searchNmPlaceholder.replace(/\.\.\./g, '…')}
-                        className="w-52 rounded-lg border border-white/[0.14] bg-[#111622] py-1.5 pr-3 pl-8 text-xs text-[#f4f6f9] transition-colors placeholder:text-[#9ba4b5]/60 focus:border-[#00b4d8] focus-visible:ring-2 focus-visible:ring-[#00b4d8]"
+                        className="w-52 rounded-lg border border-white/[0.14] bg-obsidian-elevated py-1.5 pr-3 pl-8 text-xs text-ink-on-dark transition-colors placeholder:text-ink-muted-on-dark/60 focus:border-cyan focus-visible:ring-2 focus-visible:ring-cyan"
                       />
                     </div>
                   </div>
@@ -1236,7 +1056,7 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
                       placeholder={specMsgs.addPointNmPlaceholder}
                       value={newNm}
                       onChange={(e) => setNewNm(e.target.value)}
-                      className="w-24 rounded-lg border border-white/[0.14] bg-[#111622] px-2.5 py-1.5 font-mono text-xs text-[#f4f6f9] tabular-nums transition-colors placeholder:text-[#9ba4b5]/60 focus:border-[#00b4d8] focus-visible:ring-2 focus-visible:ring-[#00b4d8]"
+                      className="w-24 rounded-lg border border-white/[0.14] bg-obsidian-elevated px-2.5 py-1.5 font-mono text-xs text-ink-on-dark tabular-nums transition-colors placeholder:text-ink-muted-on-dark/60 focus:border-cyan focus-visible:ring-2 focus-visible:ring-cyan"
                     />
                     <input
                       type="number"
@@ -1247,11 +1067,11 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
                       placeholder={specMsgs.addPointTransPlaceholder}
                       value={newTransmittance}
                       onChange={(e) => setNewTransmittance(e.target.value)}
-                      className="w-24 rounded-lg border border-white/[0.14] bg-[#111622] px-2.5 py-1.5 font-mono text-xs text-[#f4f6f9] tabular-nums transition-colors placeholder:text-[#9ba4b5]/60 focus:border-[#00b4d8] focus-visible:ring-2 focus-visible:ring-[#00b4d8]"
+                      className="w-24 rounded-lg border border-white/[0.14] bg-obsidian-elevated px-2.5 py-1.5 font-mono text-xs text-ink-on-dark tabular-nums transition-colors placeholder:text-ink-muted-on-dark/60 focus:border-cyan focus-visible:ring-2 focus-visible:ring-cyan"
                     />
                     <button
                       type="submit"
-                      className="btn-tactile inline-flex cursor-pointer items-center gap-1 rounded-lg bg-[#f4f6f9] px-3 py-1.5 text-xs font-semibold text-[#090c12] transition-colors hover:bg-white"
+                      className="btn-tactile inline-flex cursor-pointer items-center gap-1 rounded-lg bg-ink-on-dark px-3 py-1.5 text-xs font-semibold text-obsidian transition-colors hover:bg-white"
                     >
                       <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>{specMsgs.addPointBtn}</span>
@@ -1260,9 +1080,9 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
                 </div>
 
                 {/* Scrollable Data Table */}
-                <div className="max-h-72 overflow-y-auto rounded-xl border border-white/[0.09] bg-[#090c12]">
+                <div className="max-h-72 overflow-y-auto rounded-xl border border-hairline-on-dark bg-obsidian">
                   <table className="w-full border-collapse text-left text-xs">
-                    <thead className="sticky top-0 z-10 border-b border-white/[0.09] bg-[#111622] font-mono text-[11px] font-semibold uppercase tracking-wider text-[#9ba4b5]">
+                    <thead className="sticky top-0 z-10 border-b border-hairline-on-dark bg-obsidian-elevated font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted-on-dark">
                       <tr>
                         <th className="px-4 py-2.5">{specMsgs.colNm}</th>
                         <th className="px-4 py-2.5">{specMsgs.colTrans}</th>
@@ -1310,12 +1130,12 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
                                       Math.min(100, point.transmittance)
                                     )}%`,
                                     backgroundColor:
-                                      spectrum.lineColor || '#00b4d8',
+                                      spectrum.lineColor || PALETTE.cyan,
                                   }}
                                   className="h-full rounded-full transition-[width] duration-150"
                                 />
                               </div>
-                              <span className="font-mono text-[11px] text-[#9ba4b5] tabular-nums">
+                              <span className="font-mono text-[11px] text-ink-muted-on-dark tabular-nums">
                                 {point.transmittance.toFixed(1)}%
                               </span>
                             </div>
@@ -1326,7 +1146,7 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
                               onClick={() => handleDeletePoint(index)}
                               title={specMsgs.deletePointTitle}
                               aria-label={`${specMsgs.deletePointTitle} (${point.nm} nm)`}
-                              className="inline-flex cursor-pointer rounded p-1 text-[#9ba4b5] transition-colors hover:bg-red-500/15 hover:text-red-400"
+                              className="inline-flex cursor-pointer rounded p-1 text-ink-muted-on-dark transition-colors hover:bg-red-500/15 hover:text-red-400"
                             >
                               <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                             </button>
@@ -1337,7 +1157,7 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
                         <tr>
                           <td
                             colSpan={4}
-                            className="px-4 py-6 text-center text-xs text-[#9ba4b5]"
+                            className="px-4 py-6 text-center text-xs text-ink-muted-on-dark"
                           >
                             —
                           </td>
@@ -1348,25 +1168,25 @@ export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
                 </div>
 
                 {visibleRows.length > 160 && !showAllRows && (
-                  <div className="flex items-center justify-between text-xs text-[#9ba4b5]">
+                  <div className="flex items-center justify-between text-xs text-ink-muted-on-dark">
                     <span className="font-mono tabular-nums">
                       160 / {visibleRows.length}
                     </span>
                     <button
                       type="button"
                       onClick={() => setShowAllRows(true)}
-                      className="cursor-pointer font-medium text-[#00b4d8] hover:underline"
+                      className="cursor-pointer font-medium text-cyan hover:underline"
                     >
                       {specMsgs.tabAllPoints} ({visibleRows.length})
                     </button>
                   </div>
                 )}
 
-                <div className="flex items-center justify-end text-[11px] text-[#9ba4b5]">
+                <div className="flex items-center justify-end text-[11px] text-ink-muted-on-dark">
                   <button
                     type="button"
                     onClick={handleExportXlsx}
-                    className="inline-flex cursor-pointer items-center gap-1 font-medium text-[#9ba4b5] transition-colors hover:text-[#00b4d8]"
+                    className="inline-flex cursor-pointer items-center gap-1 font-medium text-ink-muted-on-dark transition-colors hover:text-cyan"
                   >
                     <Download className="h-3 w-3" aria-hidden="true" />
                     <span>{specMsgs.exportXlsxBtn}</span>

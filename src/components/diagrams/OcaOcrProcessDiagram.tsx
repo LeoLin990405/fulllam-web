@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
 import { motion } from 'motion/react';
 import { useSiteData } from '../../store/SiteDataContext';
+import { PALETTE } from '../../styles/palette';
 
 export interface OcaOcrProcessDiagramProps {
   mode: 'oca' | 'ocr';
@@ -33,17 +34,17 @@ export function OcaOcrProcessDiagram({
   };
 
   return (
-    <div className="rounded-xl border border-[#dce0d9] bg-white p-4">
+    <div className="rounded-xl border border-rule bg-white p-4">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <h4 className="font-display text-sm font-bold text-[#0b0f17]">
+        <h4 className="font-display text-sm font-bold text-ink">
           {mode === 'oca' ? copy.ocaTitle : copy.ocrTitle}
         </h4>
-        <span className="font-mono text-[11px] font-medium text-[#0e7490] tabular-nums">
+        <span className="font-mono text-[11px] font-medium text-teal tabular-nums">
           {mode === 'oca' ? copy.uniformityLabel : copy.gapFillLabel}
         </span>
       </div>
 
-      <div className="overflow-hidden rounded-lg border border-[#e2e5df] bg-[#0d121c]">
+      <div className="overflow-hidden rounded-lg border border-rule-subtle bg-[#0d121c]">
         <svg
           viewBox="0 0 480 265"
           role="img"
@@ -60,7 +61,7 @@ export function OcaOcrProcessDiagram({
               markerHeight="5.5"
               orient="auto"
             >
-              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#00b4d8" />
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={PALETTE.cyan} />
             </marker>
             <marker
               id={`${uid}-uv-arrow`}
@@ -71,16 +72,16 @@ export function OcaOcrProcessDiagram({
               markerHeight="5"
               orient="auto"
             >
-              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#8b7cff" />
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={PALETTE.uvBright} />
             </marker>
             <linearGradient id={`${uid}-oca-film`} x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#0e7490" stopOpacity="0.6" />
-              <stop offset="50%" stopColor="#00b4d8" stopOpacity="0.72" />
-              <stop offset="100%" stopColor="#0e7490" stopOpacity="0.6" />
+              <stop offset="0%" stopColor={PALETTE.teal} stopOpacity="0.6" />
+              <stop offset="50%" stopColor={PALETTE.cyan} stopOpacity="0.72" />
+              <stop offset="100%" stopColor={PALETTE.teal} stopOpacity="0.6" />
             </linearGradient>
             <linearGradient id={`${uid}-ocr-resin`} x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#00b4d8" stopOpacity="0.72" />
-              <stop offset="100%" stopColor="#8b7cff" stopOpacity="0.45" />
+              <stop offset="0%" stopColor={PALETTE.cyan} stopOpacity="0.72" />
+              <stop offset="100%" stopColor={PALETTE.uvBright} stopOpacity="0.45" />
             </linearGradient>
           </defs>
 
@@ -109,7 +110,7 @@ export function OcaOcrProcessDiagram({
                     y1={24}
                     x2={ax}
                     y2={62}
-                    stroke="#00b4d8"
+                    stroke={PALETTE.cyan}
                     strokeWidth={currentStep === 1 ? 2 : 1.3}
                     markerEnd={`url(#${uid}-force-arrow)`}
                   />
@@ -152,7 +153,7 @@ export function OcaOcrProcessDiagram({
                 x="240"
                 y="87"
                 textAnchor="middle"
-                fill="#f4f6f9"
+                fill={PALETTE.inkOnDark}
                 fontSize="9.5"
                 fontWeight="600"
                 fontFamily="var(--font-mono)"
@@ -166,7 +167,7 @@ export function OcaOcrProcessDiagram({
               <text
                 x="62"
                 y="65"
-                fill="#9ba4b5"
+                fill={PALETTE.inkMutedOnDark}
                 fontSize="8.8"
                 fontFamily="var(--font-mono)"
               >
@@ -181,7 +182,7 @@ export function OcaOcrProcessDiagram({
                 height="26"
                 rx="2"
                 fill={`url(#${uid}-oca-film)`}
-                stroke="#00b4d8"
+                stroke={PALETTE.cyan}
                 strokeWidth={currentStep === 0 ? 1.8 : 1.1}
               />
               <text
@@ -204,7 +205,7 @@ export function OcaOcrProcessDiagram({
                 width="356"
                 height="34"
                 rx="3"
-                fill="#111622"
+                fill={PALETTE.obsidianElevated}
                 stroke="rgba(255,255,255,0.16)"
                 strokeWidth="1"
               />
@@ -227,13 +228,13 @@ export function OcaOcrProcessDiagram({
                 <path
                   d="M 352 132 Q 386 132 418 154 L 404 162 Q 376 140 342 132 Z"
                   fill="rgba(139,124,255,0.34)"
-                  stroke="#8b7cff"
+                  stroke={PALETTE.uvBright}
                   strokeWidth="1.2"
                 />
                 <polyline
                   points="409,158 424,173 468,173"
                   fill="none"
-                  stroke="#8b7cff"
+                  stroke={PALETTE.uvBright}
                   strokeWidth="1"
                   strokeDasharray="2 2"
                 />
@@ -346,7 +347,7 @@ export function OcaOcrProcessDiagram({
                   height="16"
                   rx="3"
                   fill="rgba(139,124,255,0.22)"
-                  stroke="#8b7cff"
+                  stroke={PALETTE.uvBright}
                   strokeWidth="1.1"
                 />
                 <text
@@ -368,7 +369,7 @@ export function OcaOcrProcessDiagram({
                     y1={32}
                     x2={ux}
                     y2={84}
-                    stroke="#8b7cff"
+                    stroke={PALETTE.uvBright}
                     strokeWidth={currentStep === 2 ? 1.8 : 1.1}
                     strokeDasharray="3 2.5"
                     markerEnd={`url(#${uid}-uv-arrow)`}
@@ -387,7 +388,7 @@ export function OcaOcrProcessDiagram({
                   stroke="#e2e8f0"
                   strokeWidth="0.9"
                 />
-                <circle cx="240" cy="72" r="3.5" fill="#00b4d8" />
+                <circle cx="240" cy="72" r="3.5" fill={PALETTE.cyan} />
                 <text
                   x="258"
                   y="54"
@@ -411,7 +412,7 @@ export function OcaOcrProcessDiagram({
                 x="240"
                 y="90"
                 textAnchor="middle"
-                fill="#f4f6f9"
+                fill={PALETTE.inkOnDark}
                 fontSize="9.2"
                 fontWeight="600"
                 fontFamily="var(--font-mono)"
@@ -438,7 +439,7 @@ export function OcaOcrProcessDiagram({
                 animate={{ opacity: currentStep === 1 || currentStep === 3 ? 1 : 0.85 }}
                 d="M 84 134 Q 92 110 122 109 L 122 97 L 358 97 L 358 109 Q 388 110 396 134 L 396 146 L 84 146 Z"
                 fill={`url(#${uid}-ocr-resin)`}
-                stroke="#00b4d8"
+                stroke={PALETTE.cyan}
                 strokeWidth={currentStep === 1 ? 1.8 : 1.1}
               />
               <text
@@ -481,7 +482,7 @@ export function OcaOcrProcessDiagram({
               {/* Curved Display Panel Base */}
               <path
                 d="M 74 146 L 406 146 L 406 178 L 74 178 Z"
-                fill="#111622"
+                fill={PALETTE.obsidianElevated}
                 stroke="rgba(255,255,255,0.16)"
                 strokeWidth="1"
               />
@@ -500,11 +501,11 @@ export function OcaOcrProcessDiagram({
               <polyline
                 points="82,126 42,126 42,182"
                 fill="none"
-                stroke="#9ba4b5"
+                stroke={PALETTE.inkMutedOnDark}
                 strokeWidth="0.9"
                 strokeDasharray="2 2"
               />
-              <circle cx="82" cy="126" r="2" fill="#9ba4b5" />
+              <circle cx="82" cy="126" r="2" fill={PALETTE.inkMutedOnDark} />
               <text
                 x="18"
                 y="194"
@@ -550,7 +551,7 @@ export function OcaOcrProcessDiagram({
             x="240"
             y="252"
             textAnchor="middle"
-            fill="#9ba4b5"
+            fill={PALETTE.inkMutedOnDark}
             fontSize="8.8"
             fontFamily="var(--font-mono)"
           >
@@ -571,13 +572,13 @@ export function OcaOcrProcessDiagram({
               onClick={() => handleSelect(idx)}
               className={`btn-tactile flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-2 text-left transition-colors ${
                 isActive
-                  ? 'border-[#0e7490] bg-[#0e7490]/[0.09] text-[#0b0f17]'
-                  : 'border-[#e2e5df] bg-[#f4f5f2]/65 text-[#4a5260] hover:border-[#0e7490]/40 hover:text-[#0b0f17]'
+                  ? 'border-teal bg-teal/[0.09] text-ink'
+                  : 'border-rule-subtle bg-silica/65 text-ink-muted hover:border-teal/40 hover:text-ink'
               }`}
             >
               <span
                 className={`font-mono text-[10px] font-bold tabular-nums ${
-                  isActive ? 'text-[#0e7490]' : 'text-[#4a5260]'
+                  isActive ? 'text-teal' : 'text-ink-muted'
                 }`}
               >
                 {String(step.step).padStart(2, '0')}

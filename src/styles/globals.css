@@ -21,6 +21,17 @@
   --color-primary: #0b0f17;
   --color-accent: #00b4d8;
 
+  /* Semantic ink / rule tokens — the palette components reach for by name
+     instead of writing hex literals. Keep in sync with src/styles/palette.ts. */
+  --color-ink: #0b0f17;
+  --color-ink-muted: #4a5260;
+  --color-ink-on-dark: #f4f6f9;
+  --color-ink-muted-on-dark: #9ba4b5;
+  --color-rule: #dce0d9;
+  --color-rule-subtle: #e2e5df;
+  --color-uv-bright: #8b7cff;
+  --color-hairline-on-dark: rgb(255 255 255 / 0.09);
+
   --font-display: "Space Grotesk", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: "DM Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;

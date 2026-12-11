@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
 import { useSiteData } from '../../store/SiteDataContext';
+import { PALETTE } from '../../styles/palette';
 
 const N_AIR = 1.0;
 const N_GLASS = 1.52;
@@ -96,11 +97,11 @@ export function FresnelAngleToolbar({
   const internalSaved = Math.max(0, metrics.convInternalPct - metrics.bondedInternalPct);
 
   return (
-    <div className="flex flex-col gap-3 rounded-xl border border-[#dce0d9] bg-white px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-3 rounded-xl border border-rule bg-white px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex flex-1 flex-wrap items-center gap-3">
         <label
           htmlFor={sliderId}
-          className="font-mono text-xs font-semibold text-[#0b0f17]"
+          className="font-mono text-xs font-semibold text-ink"
         >
           {copy.angleLabel}
         </label>
@@ -112,9 +113,9 @@ export function FresnelAngleToolbar({
           step={1}
           value={angleDeg}
           onChange={(e) => onAngleChange(Number(e.target.value))}
-          className="h-1.5 w-40 cursor-pointer accent-[#0e7490] sm:w-52"
+          className="h-1.5 w-40 cursor-pointer accent-teal sm:w-52"
         />
-        <span className="inline-flex min-w-[3.2rem] items-center justify-center rounded border border-[#0e7490]/30 bg-[#0e7490]/[0.08] px-2 py-0.5 font-mono text-xs font-semibold text-[#0e7490] tabular-nums">
+        <span className="inline-flex min-w-[3.2rem] items-center justify-center rounded border border-teal/30 bg-teal/[0.08] px-2 py-0.5 font-mono text-xs font-semibold text-teal tabular-nums">
           {angleDeg}°
         </span>
       </div>
@@ -127,10 +128,10 @@ export function FresnelAngleToolbar({
             {metrics.convInternalPct.toFixed(2)}% → {metrics.bondedInternalPct.toFixed(2)}%
           </strong>
         </span>
-        <span className="inline-flex items-center gap-1.5 rounded border border-[#0e7490]/25 bg-[#0e7490]/[0.08] px-2.5 py-1 text-[#0e7490]">
+        <span className="inline-flex items-center gap-1.5 rounded border border-teal/25 bg-teal/[0.08] px-2.5 py-1 text-teal">
           <span>Δ:</span>
           <strong>-{internalSaved.toFixed(2)}%</strong>
-          <span className="text-[#4a5260]">|</span>
+          <span className="text-ink-muted">|</span>
           <span>Δx: {metrics.convParallaxMm.toFixed(2)} → 0.00 mm</span>
         </span>
       </div>
@@ -190,7 +191,7 @@ export function FresnelCrossSectionSvg({
 
     return (
       <div className="space-y-3">
-        <div className="overflow-hidden rounded-lg border border-[#dce0d9] bg-white">
+        <div className="overflow-hidden rounded-lg border border-rule bg-white">
           <svg
             viewBox="0 0 440 220"
             role="img"
@@ -218,7 +219,7 @@ export function FresnelCrossSectionSvg({
                 markerHeight="5"
                 orient="auto"
               >
-                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0e7490" />
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={PALETTE.teal} />
               </marker>
               <pattern
                 id={`${uid}-air-hatch`}
@@ -328,7 +329,7 @@ export function FresnelCrossSectionSvg({
               y={ySensorBot}
               width="392"
               height={yPanelBot - ySensorBot}
-              fill="#111622"
+              fill={PALETTE.obsidianElevated}
             />
             <text
               x="32"
@@ -368,14 +369,14 @@ export function FresnelCrossSectionSvg({
               y1={yEntry}
               x2={x1}
               y2={yGlassTop}
-              stroke="#0e7490"
+              stroke={PALETTE.teal}
               strokeWidth="2"
               markerEnd={`url(#${uid}-ink-arrow)`}
             />
             <polyline
               points={`${x1},${yGlassTop} ${x2},${yGlassBot} ${x3},${yGapBot} ${x4},${ySensorBot}`}
               fill="none"
-              stroke="#0e7490"
+              stroke={PALETTE.teal}
               strokeWidth="1.7"
               strokeOpacity="0.72"
               strokeDasharray="4 2.5"
@@ -494,18 +495,18 @@ export function FresnelCrossSectionSvg({
         </div>
 
         {/* Live Telemetry Strip */}
-        <div className="grid grid-cols-3 gap-2 rounded-lg border border-[#e2e5df] bg-[#f4f5f2] px-3 py-2 font-mono text-[11px] tabular-nums">
+        <div className="grid grid-cols-3 gap-2 rounded-lg border border-rule-subtle bg-silica px-3 py-2 font-mono text-[11px] tabular-nums">
           <div>
-            <div className="text-[10px] text-[#4a5260]">{copy.totalReflectionLabel}</div>
+            <div className="text-[10px] text-ink-muted">{copy.totalReflectionLabel}</div>
             <div className="font-semibold text-rose-700">{metrics.convTotalPct.toFixed(2)}%</div>
           </div>
           <div>
-            <div className="text-[10px] text-[#4a5260]">{copy.internalLossLabel}</div>
+            <div className="text-[10px] text-ink-muted">{copy.internalLossLabel}</div>
             <div className="font-semibold text-rose-700">{metrics.convInternalPct.toFixed(2)}%</div>
           </div>
           <div>
-            <div className="text-[10px] text-[#4a5260]">{copy.parallaxLabel}</div>
-            <div className="font-semibold text-[#0b0f17]">
+            <div className="text-[10px] text-ink-muted">{copy.parallaxLabel}</div>
+            <div className="font-semibold text-ink">
               {metrics.convParallaxMm.toFixed(2)} mm
             </div>
           </div>
@@ -549,7 +550,7 @@ export function FresnelCrossSectionSvg({
               markerHeight="5.5"
               orient="auto"
             >
-              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#00b4d8" />
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={PALETTE.cyan} />
             </marker>
             <marker
               id={`${uid}-muted-arrow`}
@@ -560,12 +561,12 @@ export function FresnelCrossSectionSvg({
               markerHeight="4.5"
               orient="auto"
             >
-              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#9ba4b5" />
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={PALETTE.inkMutedOnDark} />
             </marker>
             <linearGradient id={`${uid}-oca-glow`} x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#0e7490" stopOpacity="0.45" />
-              <stop offset="50%" stopColor="#00b4d8" stopOpacity="0.55" />
-              <stop offset="100%" stopColor="#0e7490" stopOpacity="0.45" />
+              <stop offset="0%" stopColor={PALETTE.teal} stopOpacity="0.45" />
+              <stop offset="50%" stopColor={PALETTE.cyan} stopOpacity="0.55" />
+              <stop offset="100%" stopColor={PALETTE.teal} stopOpacity="0.45" />
             </linearGradient>
           </defs>
 
@@ -600,7 +601,7 @@ export function FresnelCrossSectionSvg({
             width="392"
             height={yOcaBot - yGlassBot}
             fill={`url(#${uid}-oca-glow)`}
-            stroke="#00b4d8"
+            stroke={PALETTE.cyan}
             strokeWidth="1"
           />
           <text
@@ -650,7 +651,7 @@ export function FresnelCrossSectionSvg({
           <text
             x="32"
             y={ySensorBot + 22}
-            fill="#9ba4b5"
+            fill={PALETTE.inkMutedOnDark}
             fontSize="9.5"
             fontWeight="600"
             fontFamily="var(--font-mono)"
@@ -671,7 +672,7 @@ export function FresnelCrossSectionSvg({
           <text
             x={x1 + 5}
             y={24}
-            fill="#9ba4b5"
+            fill={PALETTE.inkMutedOnDark}
             fontSize="9"
             fontFamily="var(--font-mono)"
             className="tabular-nums"
@@ -685,7 +686,7 @@ export function FresnelCrossSectionSvg({
             y1={yEntry}
             x2={x1}
             y2={yGlassTop}
-            stroke="#00b4d8"
+            stroke={PALETTE.cyan}
             strokeWidth="2.1"
             markerEnd={`url(#${uid}-cyan-arrow)`}
           />
@@ -694,7 +695,7 @@ export function FresnelCrossSectionSvg({
             y1={yGlassTop}
             x2={xR1End}
             y2={yEntry + 4}
-            stroke="#9ba4b5"
+            stroke={PALETTE.inkMutedOnDark}
             strokeOpacity="0.65"
             strokeWidth="1.2"
             strokeDasharray="3 2"
@@ -703,7 +704,7 @@ export function FresnelCrossSectionSvg({
           <text
             x={xR1End + 4}
             y={yEntry + 8}
-            fill="#9ba4b5"
+            fill={PALETTE.inkMutedOnDark}
             fontSize="8.8"
             fontFamily="var(--font-mono)"
           >
@@ -714,11 +715,11 @@ export function FresnelCrossSectionSvg({
           <polyline
             points={`${x1},${yGlassTop} ${x2},${yGlassBot} ${x3},${yOcaBot} ${x4},${ySensorBot}`}
             fill="none"
-            stroke="#00b4d8"
+            stroke={PALETTE.cyan}
             strokeWidth="2.4"
             markerEnd={`url(#${uid}-cyan-arrow)`}
           />
-          <circle cx={x4} cy={ySensorBot + 3} r="4" fill="#00b4d8" fillOpacity="0.35" />
+          <circle cx={x4} cy={ySensorBot + 3} r="4" fill={PALETTE.cyan} fillOpacity="0.35" />
           <circle cx={x4} cy={ySensorBot + 3} r="2.2" fill="#67e8f9" />
 
           {/* Zero Parallax Alignment Callout */}
@@ -727,7 +728,7 @@ export function FresnelCrossSectionSvg({
             y1={ySensorBot + 8}
             x2={x4}
             y2={198}
-            stroke="#00b4d8"
+            stroke={PALETTE.cyan}
             strokeOpacity="0.55"
             strokeWidth="1"
             strokeDasharray="2 2"
@@ -747,19 +748,19 @@ export function FresnelCrossSectionSvg({
       </div>
 
       {/* Live Telemetry Strip */}
-      <div className="grid grid-cols-3 gap-2 rounded-lg border border-white/[0.1] bg-[#111622] px-3 py-2 font-mono text-[11px] tabular-nums text-[#f4f6f9]">
+      <div className="grid grid-cols-3 gap-2 rounded-lg border border-white/[0.1] bg-obsidian-elevated px-3 py-2 font-mono text-[11px] tabular-nums text-ink-on-dark">
         <div>
-          <div className="text-[10px] text-[#9ba4b5]">{copy.totalReflectionLabel}</div>
+          <div className="text-[10px] text-ink-muted-on-dark">{copy.totalReflectionLabel}</div>
           <div className="font-semibold text-[#67e8f9]">{metrics.bondedTotalPct.toFixed(2)}%</div>
         </div>
         <div>
-          <div className="text-[10px] text-[#9ba4b5]">{copy.internalLossLabel}</div>
+          <div className="text-[10px] text-ink-muted-on-dark">{copy.internalLossLabel}</div>
           <div className="font-semibold text-[#67e8f9]">
             ~{metrics.bondedInternalPct.toFixed(2)}%
           </div>
         </div>
         <div>
-          <div className="text-[10px] text-[#9ba4b5]">{copy.contrastAdvantageLabel}</div>
+          <div className="text-[10px] text-ink-muted-on-dark">{copy.contrastAdvantageLabel}</div>
           <div className="font-semibold text-emerald-400">
             +{(metrics.convInternalPct - metrics.bondedInternalPct).toFixed(1)}%
           </div>

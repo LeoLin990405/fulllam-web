@@ -90,7 +90,7 @@ function DeferredSpectrumSection() {
   }, []);
 
   return (
-    <div id="spectrum" ref={anchorRef} className="scroll-mt-[5.5rem] bg-[#090c12]">
+    <div id="spectrum" ref={anchorRef} className="scroll-mt-[5.5rem] bg-obsidian">
       {shouldLoad ? (
         <Suspense
           fallback={
@@ -99,7 +99,7 @@ function DeferredSpectrumSection() {
               aria-busy="true"
               aria-live="polite"
             >
-              <p className="font-mono text-xs tracking-wider text-[#9ba4b5] uppercase">
+              <p className="font-mono text-xs tracking-wider text-ink-muted-on-dark uppercase">
                 05 · Optical Performance
               </p>
             </div>
@@ -150,27 +150,27 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
     const { messages } = this.props;
     if (this.state.hasError) {
       return (
-        <div className="flex min-h-screen items-center justify-center bg-[#f4f5f2] px-6 text-[#0b0f17]">
-          <div className="max-w-md rounded-2xl border border-[#dce0d9] bg-white p-6 text-center shadow-lg">
+        <div className="flex min-h-screen items-center justify-center bg-silica px-6 text-ink">
+          <div className="max-w-md rounded-2xl border border-rule bg-white p-6 text-center shadow-lg">
             <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-red-200 bg-red-50 text-red-600">
               <AlertTriangle className="h-6 w-6" />
             </div>
-            <h1 className="font-display text-lg font-bold text-[#0b0f17]">{messages.heading}</h1>
-            <p className="mt-2 text-sm text-[#4a5260]">
+            <h1 className="font-display text-lg font-bold text-ink">{messages.heading}</h1>
+            <p className="mt-2 text-sm text-ink-muted">
               {this.state.errorMessage || messages.fallbackMessage}
             </p>
             <div className="mt-5 flex justify-center gap-3">
               <button
                 type="button"
                 onClick={() => window.location.reload()}
-                className="btn-tactile rounded-lg border border-[#dce0d9] bg-white px-4 py-2 text-sm font-medium text-[#0b0f17] transition-colors hover:bg-[#f4f5f2] focus-visible:ring-2 focus-visible:ring-[#0e7490]"
+                className="btn-tactile rounded-lg border border-rule bg-white px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-silica focus-visible:ring-2 focus-visible:ring-teal"
               >
                 {messages.reloadBtn}
               </button>
               <button
                 type="button"
                 onClick={this.handleResetAndReload}
-                className="btn-tactile rounded-lg bg-[#0b0f17] px-4 py-2 text-sm font-semibold text-[#f4f6f9] transition-colors hover:bg-[#111622] focus-visible:ring-2 focus-visible:ring-[#0e7490]"
+                className="btn-tactile rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-ink-on-dark transition-colors hover:bg-obsidian-elevated focus-visible:ring-2 focus-visible:ring-teal"
               >
                 {messages.resetAndReloadBtn}
               </button>
@@ -219,34 +219,34 @@ function EditModeBanner() {
   };
 
   return (
-    <div className="sticky top-16 z-30 border-b border-[#00b4d8]/30 bg-[#0d1924] text-[#f4f6f9]">
+    <div className="sticky top-16 z-30 border-b border-cyan/30 bg-[#0d1924] text-ink-on-dark">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center gap-2 text-xs font-medium sm:text-sm">
-          <Pencil className="h-4 w-4 shrink-0 text-[#00b4d8]" />
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#00b4d8]/30 bg-[#00b4d8]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#00b4d8]">
-            <Globe className="h-3 w-3 text-[#00b4d8]" />
+          <Pencil className="h-4 w-4 shrink-0 text-cyan" />
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan/30 bg-cyan/15 px-2.5 py-0.5 text-[11px] font-semibold text-cyan">
+            <Globe className="h-3 w-3 text-cyan" />
             <span>{banner.editingLocaleLabel}:</span>
             <span>{activeLocaleOption?.nativeLabel ?? locale}</span>
           </span>
-          <span className="text-[#f4f6f9]/90">{banner.activeMessage}</span>
+          <span className="text-ink-on-dark/90">{banner.activeMessage}</span>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => openDrawerAt('hero')}
-            className="btn-tactile inline-flex items-center gap-1 rounded-full border border-white/[0.14] bg-white/[0.06] px-3 py-1 text-xs font-semibold text-[#f4f6f9] transition-colors hover:bg-white/[0.12] focus-visible:ring-2 focus-visible:ring-[#00b4d8]"
+            className="btn-tactile inline-flex items-center gap-1 rounded-full border border-white/[0.14] bg-white/[0.06] px-3 py-1 text-xs font-semibold text-ink-on-dark transition-colors hover:bg-white/[0.12] focus-visible:ring-2 focus-visible:ring-cyan"
           >
-            <Database className="h-3.5 w-3.5 text-[#00b4d8]" />
+            <Database className="h-3.5 w-3.5 text-cyan" />
             <span>{banner.openStudio}</span>
           </button>
 
           <button
             type="button"
             onClick={handleExportJson}
-            className="btn-tactile inline-flex items-center gap-1 rounded-full border border-white/[0.14] bg-white/[0.06] px-3 py-1 text-xs font-semibold text-[#f4f6f9] transition-colors hover:bg-white/[0.12] focus-visible:ring-2 focus-visible:ring-[#00b4d8]"
+            className="btn-tactile inline-flex items-center gap-1 rounded-full border border-white/[0.14] bg-white/[0.06] px-3 py-1 text-xs font-semibold text-ink-on-dark transition-colors hover:bg-white/[0.12] focus-visible:ring-2 focus-visible:ring-cyan"
           >
-            <Download className="h-3.5 w-3.5 text-[#00b4d8]" />
+            <Download className="h-3.5 w-3.5 text-cyan" />
             <span>{banner.exportJson}</span>
           </button>
 
@@ -254,13 +254,13 @@ function EditModeBanner() {
             <button
               type="button"
               onClick={() => setConfirmingReset(true)}
-              className="btn-tactile inline-flex items-center gap-1 rounded-full border border-white/[0.14] bg-white/[0.06] px-3 py-1 text-xs font-semibold text-[#f4f6f9] transition-colors hover:border-red-400/40 hover:bg-red-500/20 focus-visible:ring-2 focus-visible:ring-[#00b4d8]"
+              className="btn-tactile inline-flex items-center gap-1 rounded-full border border-white/[0.14] bg-white/[0.06] px-3 py-1 text-xs font-semibold text-ink-on-dark transition-colors hover:border-red-400/40 hover:bg-red-500/20 focus-visible:ring-2 focus-visible:ring-cyan"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span>{banner.resetLabel}</span>
             </button>
           ) : (
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-red-400/40 bg-red-950/90 px-2.5 py-0.5 text-xs font-semibold text-[#f4f6f9]">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-red-400/40 bg-red-950/90 px-2.5 py-0.5 text-xs font-semibold text-ink-on-dark">
               <span>{banner.confirmPrompt}</span>
               <button
                 type="button"
@@ -268,14 +268,14 @@ function EditModeBanner() {
                   resetCurrentLocale();
                   setConfirmingReset(false);
                 }}
-                className="btn-tactile rounded-full bg-red-500 px-2 py-0.5 text-white transition-colors hover:bg-red-400 focus-visible:ring-2 focus-visible:ring-[#00b4d8]"
+                className="btn-tactile rounded-full bg-red-500 px-2 py-0.5 text-white transition-colors hover:bg-red-400 focus-visible:ring-2 focus-visible:ring-cyan"
               >
                 {banner.confirmYes}
               </button>
               <button
                 type="button"
                 onClick={() => setConfirmingReset(false)}
-                className="btn-tactile rounded-full px-1.5 py-0.5 text-[#f4f6f9]/85 transition-colors hover:text-[#f4f6f9] focus-visible:ring-2 focus-visible:ring-[#00b4d8]"
+                className="btn-tactile rounded-full px-1.5 py-0.5 text-ink-on-dark/85 transition-colors hover:text-ink-on-dark focus-visible:ring-2 focus-visible:ring-cyan"
               >
                 {banner.confirmCancel}
               </button>
@@ -288,7 +288,7 @@ function EditModeBanner() {
               setConfirmingReset(false);
               setEditMode(false);
             }}
-            className="btn-tactile inline-flex items-center gap-1 rounded-full bg-[#f4f6f9] px-3 py-1 text-xs font-semibold text-[#090c12] transition-colors hover:bg-white focus-visible:ring-2 focus-visible:ring-[#00b4d8]"
+            className="btn-tactile inline-flex items-center gap-1 rounded-full bg-ink-on-dark px-3 py-1 text-xs font-semibold text-obsidian transition-colors hover:bg-white focus-visible:ring-2 focus-visible:ring-cyan"
           >
             <X className="h-3.5 w-3.5" />
             <span>{banner.exitEdit}</span>
@@ -304,7 +304,7 @@ function SkipToMainLink() {
   return (
     <a
       href="#main-content"
-      className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-[#0b0f17] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-[#f4f6f9] focus:shadow-lg focus:ring-2 focus:ring-[#00b4d8]"
+      className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-ink-on-dark focus:shadow-lg focus:ring-2 focus:ring-cyan"
     >
       {messages.nav.skipToMain}
     </a>
@@ -326,7 +326,7 @@ export function App() {
     <MotionConfig reducedMotion="user">
       <TooltipProvider delayDuration={200}>
         <ErrorBoundaryWithLocale>
-          <div className="min-h-screen bg-[#f4f5f2] text-[#0b0f17] antialiased">
+          <div className="min-h-screen bg-silica text-ink antialiased">
             <SkipToMainLink />
             <Navbar />
             <EditModeBanner />

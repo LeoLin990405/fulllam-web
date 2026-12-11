@@ -20,9 +20,9 @@ export interface SectionShellProps {
 }
 
 const SURFACE_CLASS_MAP: Record<SectionSurface, string> = {
-  silica: 'bg-[#f4f5f2] text-[#0b0f17]',
-  crown: 'bg-white text-[#0b0f17]',
-  obsidian: 'bg-[#090c12] text-[#f4f6f9]',
+  silica: 'bg-silica text-ink',
+  crown: 'bg-white text-ink',
+  obsidian: 'bg-obsidian text-ink-on-dark',
 };
 
 export function SectionShell({
@@ -44,12 +44,12 @@ export function SectionShell({
   const isObsidian = surface === 'obsidian';
   const surfaceClass = surface ? SURFACE_CLASS_MAP[surface] : '';
 
-  const ruleClass = isObsidian ? 'border-white/[0.09]' : 'border-[#dce0d9]';
-  const dotClass = isObsidian ? 'bg-[#00b4d8]' : 'bg-[#0e7490]';
-  const indexTextClass = isObsidian ? 'text-[#9ba4b5]' : 'text-[#4a5260]';
-  const tagTextClass = isObsidian ? 'text-[#00b4d8]' : 'text-[#0e7490]';
-  const titleTextClass = isObsidian ? 'text-[#f4f6f9]' : 'text-[#0b0f17]';
-  const subtitleTextClass = isObsidian ? 'text-[#9ba4b5]' : 'text-[#4a5260]';
+  const ruleClass = isObsidian ? 'border-hairline-on-dark' : 'border-rule';
+  const dotClass = isObsidian ? 'bg-cyan' : 'bg-teal';
+  const indexTextClass = isObsidian ? 'text-ink-muted-on-dark' : 'text-ink-muted';
+  const tagTextClass = isObsidian ? 'text-cyan' : 'text-teal';
+  const titleTextClass = isObsidian ? 'text-ink-on-dark' : 'text-ink';
+  const subtitleTextClass = isObsidian ? 'text-ink-muted-on-dark' : 'text-ink-muted';
 
   const isCentered = headerAlign === 'center';
 
@@ -74,7 +74,7 @@ export function SectionShell({
                 {indexLabel && tag && (
                   <span
                     aria-hidden="true"
-                    className={`h-3 w-px ${isObsidian ? 'bg-white/15' : 'bg-[#dce0d9]'}`}
+                    className={`h-3 w-px ${isObsidian ? 'bg-white/15' : 'bg-rule'}`}
                   />
                 )}
                 {tag && (

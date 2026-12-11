@@ -111,7 +111,7 @@ export function EditableText({
 
   if (isEditing) {
     const baseInputStyles =
-      'w-full rounded-md border border-[#0e7490] bg-white/95 px-2.5 py-1 text-[#0b0f17] shadow-sm focus-visible:ring-2 focus-visible:ring-[#00b4d8]';
+      'w-full rounded-md border border-teal bg-white/95 px-2.5 py-1 text-ink shadow-sm focus-visible:ring-2 focus-visible:ring-cyan';
 
     if (multiline) {
       return (
@@ -150,11 +150,11 @@ export function EditableText({
     <Tag
       onClick={handleStartEdit}
       title={messages.common.editableTitle}
-      className={`group/editable relative inline-block cursor-text rounded px-1 -mx-1 outline-1 outline-dashed outline-[#0e7490]/60 transition-colors hover:bg-[#0e7490]/10 hover:outline-[#00b4d8] ${className}`}
+      className={`group/editable relative inline-block cursor-text rounded px-1 -mx-1 outline-1 outline-dashed outline-teal/60 transition-colors hover:bg-teal/10 hover:outline-cyan ${className}`}
     >
-      {value || <span className="text-[#4a5260]/70 italic">{effectivePlaceholder}</span>}
+      {value || <span className="text-ink-muted/70 italic">{effectivePlaceholder}</span>}
       <Pencil
-        className="ml-1.5 inline-block h-3 w-3 text-[#0e7490] opacity-70 transition-[opacity,color] group-hover/editable:text-[#00b4d8] group-hover/editable:opacity-100"
+        className="ml-1.5 inline-block h-3 w-3 text-teal opacity-70 transition-[opacity,color] group-hover/editable:text-cyan group-hover/editable:opacity-100"
         aria-hidden="true"
       />
     </Tag>

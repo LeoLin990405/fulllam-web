@@ -2,6 +2,7 @@ import { useId, useState, type KeyboardEvent } from 'react';
 import { motion } from 'motion/react';
 import { useSiteData } from '../../store/SiteDataContext';
 import type { HeroLayer } from '../../types/siteData';
+import { PALETTE } from '../../styles/palette';
 
 export interface HeroOpticalStackDiagramProps {
   layers: HeroLayer[];
@@ -77,13 +78,13 @@ export function HeroOpticalStackDiagram({
   const visHitL4Y = l4Y + 1;
 
   return (
-    <div className="rounded-xl border border-white/[0.09] bg-[#0d121c] p-3.5 text-[#f4f6f9]">
+    <div className="rounded-xl border border-hairline-on-dark bg-[#0d121c] p-3.5 text-ink-on-dark">
       {/* Top Instrument Toolbar */}
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2.5 border-b border-white/[0.08] pb-2.5">
         <div
           role="group"
           aria-label={messages.hero.stackTitle}
-          className="inline-flex rounded-lg border border-white/[0.1] bg-[#090c12] p-0.5"
+          className="inline-flex rounded-lg border border-white/[0.1] bg-obsidian p-0.5"
         >
           <button
             type="button"
@@ -91,8 +92,8 @@ export function HeroOpticalStackDiagram({
             onClick={() => setViewMode('exploded')}
             className={`btn-tactile cursor-pointer rounded-md px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors ${
               isExploded
-                ? 'bg-[#f4f6f9] text-[#090c12]'
-                : 'text-[#9ba4b5] hover:text-[#f4f6f9]'
+                ? 'bg-ink-on-dark text-obsidian'
+                : 'text-ink-muted-on-dark hover:text-ink-on-dark'
             }`}
           >
             {copy.explodedBtn}
@@ -103,8 +104,8 @@ export function HeroOpticalStackDiagram({
             onClick={() => setViewMode('bonded')}
             className={`btn-tactile cursor-pointer rounded-md px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors ${
               !isExploded
-                ? 'bg-[#f4f6f9] text-[#090c12]'
-                : 'text-[#9ba4b5] hover:text-[#f4f6f9]'
+                ? 'bg-ink-on-dark text-obsidian'
+                : 'text-ink-muted-on-dark hover:text-ink-on-dark'
             }`}
           >
             {copy.bondedBtn}
@@ -114,18 +115,18 @@ export function HeroOpticalStackDiagram({
         {/* Wavelength & Coupling Legend */}
         <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] tabular-nums">
           <span className="inline-flex items-center gap-1.5 text-[#c4b5fd]">
-            <span className="h-2 w-2 rounded-full bg-[#8b7cff]" aria-hidden="true" />
+            <span className="h-2 w-2 rounded-full bg-uv-bright" aria-hidden="true" />
             <span>380 nm UV-A</span>
           </span>
           <span className="inline-flex items-center gap-1.5 text-[#67e8f9]">
-            <span className="h-2 w-2 rounded-full bg-[#00b4d8]" aria-hidden="true" />
+            <span className="h-2 w-2 rounded-full bg-cyan" aria-hidden="true" />
             <span>550 nm VIS</span>
           </span>
           <span
             className={`rounded border px-2 py-0.5 text-[10px] ${
               isExploded
-                ? 'border-white/[0.12] bg-white/[0.04] text-[#9ba4b5]'
-                : 'border-[#00b4d8]/40 bg-[#00b4d8]/12 text-[#00b4d8]'
+                ? 'border-white/[0.12] bg-white/[0.04] text-ink-muted-on-dark'
+                : 'border-cyan/40 bg-cyan/12 text-cyan'
             }`}
           >
             {isExploded ? copy.airLabel : copy.indexMatchLabel}
@@ -150,7 +151,7 @@ export function HeroOpticalStackDiagram({
             markerHeight="5.5"
             orient="auto"
           >
-            <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#8b7cff" />
+            <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={PALETTE.uvBright} />
           </marker>
           <marker
             id={`${uid}-vis-arrow`}
@@ -161,7 +162,7 @@ export function HeroOpticalStackDiagram({
             markerHeight="5.5"
             orient="auto"
           >
-            <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#00b4d8" />
+            <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={PALETTE.cyan} />
           </marker>
 
           <linearGradient id={`${uid}-l1-top`} x1="0%" y1="0%" x2="100%" y2="100%">
@@ -171,9 +172,9 @@ export function HeroOpticalStackDiagram({
           </linearGradient>
 
           <linearGradient id={`${uid}-l2-top`} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#8b7cff" stopOpacity="0.34" />
-            <stop offset="55%" stopColor="#00b4d8" stopOpacity="0.32" />
-            <stop offset="100%" stopColor="#0e7490" stopOpacity="0.42" />
+            <stop offset="0%" stopColor={PALETTE.uvBright} stopOpacity="0.34" />
+            <stop offset="55%" stopColor={PALETTE.cyan} stopOpacity="0.32" />
+            <stop offset="100%" stopColor={PALETTE.teal} stopOpacity="0.42" />
           </linearGradient>
 
           <linearGradient id={`${uid}-l3-top`} x1="0%" y1="0%" x2="100%" y2="100%">
@@ -182,14 +183,14 @@ export function HeroOpticalStackDiagram({
           </linearGradient>
 
           <linearGradient id={`${uid}-l4-top`} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#111622" />
+            <stop offset="0%" stopColor={PALETTE.obsidianElevated} />
             <stop offset="100%" stopColor="#070a0f" />
           </linearGradient>
 
           <radialGradient id={`${uid}-uv-absorb`} cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#8b7cff" stopOpacity="0.7" />
-            <stop offset="65%" stopColor="#6d5ef6" stopOpacity="0.24" />
-            <stop offset="100%" stopColor="#6d5ef6" stopOpacity="0" />
+            <stop offset="0%" stopColor={PALETTE.uvBright} stopOpacity="0.7" />
+            <stop offset="65%" stopColor={PALETTE.uv} stopOpacity="0.24" />
+            <stop offset="100%" stopColor={PALETTE.uv} stopOpacity="0" />
           </radialGradient>
 
           <pattern
@@ -201,7 +202,7 @@ export function HeroOpticalStackDiagram({
             <path
               d="M 7 0 L 14 4.25 L 7 8.5 L 0 4.25 Z"
               fill="none"
-              stroke="#00b4d8"
+              stroke={PALETTE.cyan}
               strokeOpacity="0.24"
               strokeWidth="0.6"
             />
@@ -246,7 +247,7 @@ export function HeroOpticalStackDiagram({
                 ? 'rgba(0,180,216,0.42)'
                 : idx === 2
                   ? 'rgba(14,116,144,0.36)'
-                  : '#0b0f17';
+                  : PALETTE.ink;
 
           const rightEdgeFill =
             idx === 0
@@ -259,8 +260,8 @@ export function HeroOpticalStackDiagram({
 
           const strokeColor = isActive
             ? idx === 1
-              ? '#8b7cff'
-              : '#00b4d8'
+              ? PALETTE.uvBright
+              : PALETTE.cyan
             : idx === 1
               ? 'rgba(0,180,216,0.58)'
               : 'rgba(255,255,255,0.2)';
@@ -285,7 +286,7 @@ export function HeroOpticalStackDiagram({
                 <path
                   d={iso.top}
                   fill="none"
-                  stroke={idx === 1 ? '#8b7cff' : '#00b4d8'}
+                  stroke={idx === 1 ? PALETTE.uvBright : PALETTE.cyan}
                   strokeOpacity="0.45"
                   strokeWidth="4.5"
                 />
@@ -396,7 +397,7 @@ export function HeroOpticalStackDiagram({
                           y1={baseExplodedY + 6 - yOff * 0.3}
                           x2={PLATE_CX + dx + 10}
                           y2={baseExplodedY + 10 - yOff * 0.3}
-                          stroke="#00b4d8"
+                          stroke={PALETTE.cyan}
                           strokeWidth="2.1"
                           strokeLinecap="round"
                         />
@@ -418,7 +419,7 @@ export function HeroOpticalStackDiagram({
           const elbowX = isLeft ? 132 : 400;
           const textAnchor = isLeft ? 'start' : 'end';
           const textX = isLeft ? 10 : 550;
-          const accent = idx === 1 ? '#8b7cff' : '#00b4d8';
+          const accent = idx === 1 ? PALETTE.uvBright : PALETTE.cyan;
 
           return (
             <g
@@ -442,14 +443,14 @@ export function HeroOpticalStackDiagram({
                 transition={{ type: 'spring', stiffness: 280, damping: 28 }}
                 cx={slot.plateEdgeX}
                 r={isActive ? 3 : 2.2}
-                fill={isActive ? accent : '#9ba4b5'}
+                fill={isActive ? accent : PALETTE.inkMutedOnDark}
               />
 
               <text
                 x={textX}
                 y={slot.labelY - 4}
                 textAnchor={textAnchor}
-                fill={isActive ? '#f4f6f9' : '#cbd5e1'}
+                fill={isActive ? PALETTE.inkOnDark : '#cbd5e1'}
                 fontSize="10"
                 fontWeight="600"
                 fontFamily="var(--font-mono)"
@@ -461,7 +462,7 @@ export function HeroOpticalStackDiagram({
                 x={textX}
                 y={slot.labelY + 9}
                 textAnchor={textAnchor}
-                fill={isActive ? accent : '#9ba4b5'}
+                fill={isActive ? accent : PALETTE.inkMutedOnDark}
                 fontSize="9.5"
                 fontFamily="var(--font-mono)"
                 className="tabular-nums"
@@ -482,7 +483,7 @@ export function HeroOpticalStackDiagram({
             x1={uvEntryX - 18}
             y1={12}
             x2={uvEntryX}
-            stroke="#8b7cff"
+            stroke={PALETTE.uvBright}
             strokeWidth="2"
             strokeDasharray="4 3"
           />
@@ -492,7 +493,7 @@ export function HeroOpticalStackDiagram({
             transition={{ type: 'spring', stiffness: 280, damping: 28 }}
             x1={uvEntryX}
             x2={uvEntryX + 6}
-            stroke="#8b7cff"
+            stroke={PALETTE.uvBright}
             strokeWidth="2.2"
             markerEnd={`url(#${uid}-uv-arrow)`}
           />
@@ -507,7 +508,7 @@ export function HeroOpticalStackDiagram({
               cy={0}
               r={8.5}
               fill="none"
-              stroke="#8b7cff"
+              stroke={PALETTE.uvBright}
               strokeOpacity="0.65"
               strokeWidth="1"
               strokeDasharray="2 2"
@@ -548,7 +549,7 @@ export function HeroOpticalStackDiagram({
             x1={visEntryX - 16}
             y1={12}
             x2={visEntryX}
-            stroke="#00b4d8"
+            stroke={PALETTE.cyan}
             strokeWidth="2"
             strokeDasharray="5 3"
           />
@@ -558,7 +559,7 @@ export function HeroOpticalStackDiagram({
             transition={{ type: 'spring', stiffness: 280, damping: 28 }}
             x1={visEntryX}
             x2={visEntryX + 12}
-            stroke="#00b4d8"
+            stroke={PALETTE.cyan}
             strokeWidth="2.2"
             markerEnd={`url(#${uid}-vis-arrow)`}
           />
