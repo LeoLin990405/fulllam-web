@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'r
 import {
   CheckCircle2,
   Clock,
+  Inbox,
   Mail,
   MapPin,
   Phone,
@@ -409,9 +410,10 @@ export function ContactSection() {
             </div>
 
             {submissions.length === 0 ? (
-              <p className="rounded-lg border border-dashed border-[#dce0d9] bg-[#f4f5f2]/70 px-4 py-4 text-center font-mono text-xs text-[#4a5260]">
-                0
-              </p>
+              <div className="flex items-start gap-3 rounded-lg border border-dashed border-[#dce0d9] bg-[#f4f5f2]/70 px-4 py-4">
+                <Inbox className="mt-0.5 h-4 w-4 shrink-0 text-[#0e7490]" aria-hidden="true" />
+                <p className="text-xs leading-relaxed text-[#4a5260]">{contactMsgs.recordsEmpty}</p>
+              </div>
             ) : (
               <ul className="space-y-2.5">
                 {submissions.map((item) => (

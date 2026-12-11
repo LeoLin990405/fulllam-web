@@ -13,7 +13,7 @@ export const IMAGE_CATALOG: ImageCatalog = {
     url: './images/hero-showcase.webp',
     fallbackUrl: './images/preset-transparent-oled.webp',
     alt: '多层精密光学玻璃镜片在激光束穿透下的低反射光学界面演示',
-    credit: 'Wikimedia Commons / yellowcloud (CC BY 2.0)',
+    credit: 'Wikimedia Commons / yellowcloud (CC BY 2.0), color-graded',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:Laser_Fluorescence_Cutaway_of_Pentax_Lens.jpg',
   },
   applications: {
@@ -23,9 +23,9 @@ export const IMAGE_CATALOG: ImageCatalog = {
       category: 'application',
       url: './images/app-smartphones.webp',
       fallbackUrl: './images/hero-showcase.webp',
-      alt: '高对比度超薄智能手机 OLED 全贴合显示屏外观',
-      credit: 'Wikimedia Commons (CC BY-SA 4.0)',
-      sourceUrl: 'https://commons.wikimedia.org/wiki/File:OLED_Displays.jpg',
+      alt: '置于笔记本上的智能手机 OLED 屏幕，显示高对比度数据看板界面',
+      credit: 'StockSnap.io / Shotstash.com (CC0 1.0)',
+      sourceUrl: 'https://stocksnap.io/photo/mobile-smartphone-ASEQPBZMMX',
     },
     automotive: {
       id: 'app-automotive',

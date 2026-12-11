@@ -70,6 +70,14 @@
     text-wrap: balance;
   }
 
+  /* Japanese headings: keep katakana compounds intact instead of breaking
+     mid-word (e.g. フルラミネーシ / ョン). Degrades to normal elsewhere. */
+  :lang(ja) h1,
+  :lang(ja) h2,
+  :lang(ja) h3 {
+    word-break: auto-phrase;
+  }
+
   button,
   a,
   [role="button"],
@@ -105,8 +113,11 @@
 
 .obsidian-glass {
   background: rgba(9, 12, 18, 0.84);
-  backdrop-filter: blur(16px);
+  /* Prefix first, standard second: Lightning CSS treats the two as aliases and
+     keeps only the last declaration, so this order preserves the unprefixed
+     property that current Chrome/Firefox require. */
   -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
 }
 
 .optical-sheen {
@@ -136,8 +147,8 @@
 
 .optical-glass {
   background: rgba(244, 245, 242, 0.86);
-  backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
 }
 
 .edit-mode-region {

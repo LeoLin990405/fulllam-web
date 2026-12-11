@@ -219,7 +219,7 @@ function EditableNumericCell({
   );
 }
 
-export function SpectrumSection() {
+export function SpectrumSection({ id = 'spectrum' }: { id?: string } = {}) {
   const { data, messages, updateData, showToast } = useSiteData();
   const spectrum = data.spectrum;
   const specMsgs = messages.spectrum;
@@ -829,7 +829,7 @@ export function SpectrumSection() {
 
   return (
     <SectionShell
-      id="spectrum"
+      id={id}
       surface="obsidian"
       indexLabel="05"
       tag={spectrum.sectionTag}

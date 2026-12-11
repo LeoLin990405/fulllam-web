@@ -137,7 +137,7 @@ export const JA_SITE_DATA: SiteData = {
         '極薄筐体の中で、高コントラストで鮮やかな OLED 表示と違和感のないダイレクトなマルチタッチ体験を実現します。',
       highlights: ['極薄モジュール統合', '高透過率 >92%', '視差ゼロタッチ'],
       imageUrl: IMAGE_CATALOG.applications.smartphones.url,
-      imageAlt: '高コントラスト・極薄スマートフォン OLED フルラミネーションディスプレイ',
+      imageAlt: 'ノートの上に置かれたスマートフォン OLED ディスプレイが高コントラストのダッシュボードを表示',
     },
     {
       id: 'automotive',

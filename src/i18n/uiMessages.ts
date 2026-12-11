@@ -226,6 +226,7 @@ export interface UiMessages {
     submitBtn: string;
     recordsTitle: string;
     clearRecordsBtn: string;
+    recordsEmpty: string;
     errName: string;
     errEmailRequired: string;
     errEmailInvalid: string;
@@ -673,6 +674,7 @@ export const UI_MESSAGES: Record<Locale, UiMessages> = {
       submitBtn: '提交技术咨询',
       recordsTitle: '本地保存的咨询记录',
       clearRecordsBtn: '清空记录',
+      recordsEmpty: '暂无咨询记录，提交表单后会显示在这里',
       errName: '请填写您的姓名或称呼',
       errEmailRequired: '请填写联系邮箱',
       errEmailInvalid: '请输入有效的邮箱地址格式',
@@ -1128,6 +1130,7 @@ export const UI_MESSAGES: Record<Locale, UiMessages> = {
       submitBtn: 'Submit Inquiry',
       recordsTitle: 'Saved Local Inquiries',
       clearRecordsBtn: 'Clear Records',
+      recordsEmpty: 'No inquiries yet. Submitted forms will appear here.',
       errName: 'Please enter your name',
       errEmailRequired: 'Please enter your work email',
       errEmailInvalid: 'Please enter a valid email address',
@@ -1588,6 +1591,7 @@ export const UI_MESSAGES: Record<Locale, UiMessages> = {
       submitBtn: '送信する',
       recordsTitle: 'ローカル保存された送信履歴',
       clearRecordsBtn: '履歴をクリア',
+      recordsEmpty: '送信履歴はまだありません。送信するとここに表示されます。',
       errName: 'お名前をご入力ください',
       errEmailRequired: 'メールアドレスをご入力ください',
       errEmailInvalid: '正しいメールアドレス形式で入力してください',

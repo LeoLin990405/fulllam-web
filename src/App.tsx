@@ -1,4 +1,13 @@
-import { Component, useEffect, useState, type ErrorInfo, type ReactNode } from 'react';
+import {
+  Component,
+  Suspense,
+  lazy,
+  useEffect,
+  useRef,
+  useState,
+  type ErrorInfo,
+  type ReactNode,
+} from 'react';
 import {
   AlertTriangle,
   Database,
@@ -11,7 +20,6 @@ import {
 import { MotionConfig } from 'motion/react';
 import { TooltipProvider } from '@radix-ui/react-tooltip';
 import { Toaster, toast } from 'sonner';
-import { DataStudioDrawer } from './components/editor/DataStudioDrawer';
 import { Footer } from './components/layout/Footer';
 import { Navbar } from './components/layout/Navbar';
 import { LOCALE_OPTIONS, type UiMessages } from './i18n/uiMessages';
@@ -20,11 +28,91 @@ import { BenefitsSection } from './modules/benefits/BenefitsSection';
 import { ContactSection } from './modules/contact/ContactSection';
 import { HeroSection } from './modules/hero/HeroSection';
 import { ProductPortfolioSection } from './modules/products/ProductPortfolioSection';
-import { SpectrumSection } from './modules/spectrum/SpectrumSection';
 import { StatsSection } from './modules/stats/StatsSection';
 import { TechnologySection } from './modules/technology/TechnologySection';
 import { useSiteData } from './store/SiteDataContext';
 import { clearSiteData } from './utils/storage';
+
+/**
+ * The spectrum workbench pulls in Chart.js and the Excel pipeline, so it is
+ * split out of the entry chunk and only fetched once the reader gets near it.
+ * The wrapper keeps the `#spectrum` anchor (nav, footer and hero quick-jumps
+ * resolve against it) and reserves space so the section swaps in without a
+ * visible jump.
+ */
+const SpectrumSection = lazy(() =>
+  import('./modules/spectrum/SpectrumSection').then((m) => ({ default: m.SpectrumSection }))
+);
+
+/** The data studio is the largest single module and is only needed on demand. */
+const DataStudioDrawer = lazy(() =>
+  import('./components/editor/DataStudioDrawer').then((m) => ({ default: m.DataStudioDrawer }))
+);
+
+function DeferredDataStudio() {
+  const { drawerOpen } = useSiteData();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    if (drawerOpen) setMounted(true);
+  }, [drawerOpen]);
+
+  if (!mounted) return null;
+  return (
+    <Suspense fallback={null}>
+      <DataStudioDrawer />
+    </Suspense>
+  );
+}
+
+function DeferredSpectrumSection() {
+  const anchorRef = useRef<HTMLDivElement>(null);
+  const [shouldLoad, setShouldLoad] = useState(false);
+
+  useEffect(() => {
+    const el = anchorRef.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setShouldLoad(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoad(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '800px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div id="spectrum" ref={anchorRef} className="scroll-mt-[5.5rem] bg-[#090c12]">
+      {shouldLoad ? (
+        <Suspense
+          fallback={
+            <div
+              className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8"
+              aria-busy="true"
+              aria-live="polite"
+            >
+              <p className="font-mono text-xs tracking-wider text-[#9ba4b5] uppercase">
+                05 · Optical Performance
+              </p>
+            </div>
+          }
+        >
+          <SpectrumSection id={undefined} />
+        </Suspense>
+      ) : (
+        <div className="h-[100vh]" aria-hidden="true" />
+      )}
+    </div>
+  );
+}
 
 interface ErrorBoundaryProps {
   children: ReactNode;
@@ -249,11 +337,11 @@ export function App() {
               <ProductPortfolioSection />
               <TechnologySection />
               <StatsSection />
-              <SpectrumSection />
+              <DeferredSpectrumSection />
               <ContactSection />
             </main>
             <Footer />
-            <DataStudioDrawer />
+            <DeferredDataStudio />
             <ToastBridge />
             <Toaster position="bottom-right" richColors closeButton />
           </div>

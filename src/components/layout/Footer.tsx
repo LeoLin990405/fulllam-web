@@ -5,9 +5,10 @@ import type { Locale } from '../../types/siteData';
 import { EditableText } from '../common/EditableText';
 
 const PHOTO_CREDIT_BY_LOCALE: Record<Locale, string> = {
-  'zh-CN': '光学实验与行业摄影素材源自 Wikimedia Commons（CC BY / CC BY-SA / Public Domain）',
-  en: 'Optical & display photography sourced via Wikimedia Commons (CC BY / CC BY-SA / Public Domain)',
-  ja: '光学・ディスプレイ写真素材出典：Wikimedia Commons（CC BY / CC BY-SA / Public Domain）',
+  'zh-CN':
+    '光学实验与行业摄影素材源自 Wikimedia Commons 与 StockSnap.io（CC BY / CC BY-SA / CC0 / Public Domain）',
+  en: 'Optical & display photography sourced via Wikimedia Commons and StockSnap.io (CC BY / CC BY-SA / CC0 / Public Domain)',
+  ja: '光学・ディスプレイ写真素材出典：Wikimedia Commons、StockSnap.io（CC BY / CC BY-SA / CC0 / Public Domain）',
 };
 
 function FooterPrismMark() {

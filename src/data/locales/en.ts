@@ -137,7 +137,7 @@ export const EN_SITE_DATA: SiteData = {
         'Enables razor-thin flagship form factors with vivid high-contrast AMOLED visuals and responsive edge-to-edge touch control.',
       highlights: ['Ultra-Slim Integration', 'Transmittance >92%', 'Zero-Parallax Touch'],
       imageUrl: IMAGE_CATALOG.applications.smartphones.url,
-      imageAlt: 'High-contrast ultra-thin smartphone OLED full-laminated display showcase',
+      imageAlt: 'Smartphone OLED display resting on a notebook, showing a high-contrast dashboard interface',
     },
     {
       id: 'automotive',

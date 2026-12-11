@@ -165,7 +165,7 @@ export function Navbar() {
 
         <nav
           aria-label={messages.nav.ariaNav}
-          className="hidden items-center gap-0.5 lg:flex xl:gap-1"
+          className="hidden items-center gap-0.5 xl:flex xl:gap-1"
         >
           {navLinks.map((link) => {
             const isActive = activeId === link.id;
@@ -272,7 +272,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? messages.nav.menuClose : messages.nav.menuOpen}
-            className="inline-flex shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/[0.05] p-2 text-[#f4f6f9] transition-colors hover:bg-white/[0.1] focus-visible:ring-2 focus-visible:ring-[#00b4d8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#090c12] lg:hidden"
+            className="inline-flex shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/[0.05] p-2 text-[#f4f6f9] transition-colors hover:bg-white/[0.1] focus-visible:ring-2 focus-visible:ring-[#00b4d8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#090c12] xl:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -280,7 +280,7 @@ export function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-white/[0.08] bg-[#090c12] px-4 py-3 text-[#f4f6f9] lg:hidden">
+        <div className="border-t border-white/[0.08] bg-[#090c12] px-4 py-3 text-[#f4f6f9] xl:hidden">
           <nav aria-label={messages.nav.ariaNav} className="grid grid-cols-2 gap-1.5">
             {navLinks.map((link) => {
               const isActive = activeId === link.id;
